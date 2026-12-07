@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+:root {
+  --bg-parchment: #F5EFE4;
+  --bg-parchment-deep: #ECE4D3;
+  --surface-silk: #FAF7F0;
+  --surface-alabaster: #EFE8D9;
+  --surface-well: #EAE1CF;
+  --bg-espresso: #120E0C;
+  --bg-obsidian: #161210;
+  --bg-obsidian-soft: #211B18;
+  --bg-olive: #262D1F;
+  --bg-olive-deep: #1D2318;
+  --accent-terracotta: #B86E3E;
+  --gold-champagne: #C5A059;
+  --gold-luminous: #D6B572;
+  --gold-antique: #9E7B3B;
+  --ink-charcoal: #1C1917;
+  --ink-stone: #665E56;
+  --border-hairline: rgba(197, 160, 89, 0.24);
+}
+
+@theme inline {
+  --color-parchment: var(--bg-parchment);
+  --color-parchment-deep: var(--bg-parchment-deep);
+  --color-silk: var(--surface-silk);
+  --color-alabaster: var(--surface-alabaster);
+  --color-well: var(--surface-well);
+  --color-espresso: var(--bg-espresso);
+  --color-obsidian: var(--bg-obsidian);
+  --color-obsidian-soft: var(--bg-obsidian-soft);
+  --color-olive: var(--bg-olive);
+  --color-olive-deep: var(--bg-olive-deep);
+  --color-terracotta: var(--accent-terracotta);
+  --color-gold: var(--gold-champagne);
+  --color-gold-luminous: var(--gold-luminous);
+  --color-gold-antique: var(--gold-antique);
+  --color-charcoal: var(--ink-charcoal);
+  --color-stone: var(--ink-stone);
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-script: var(--font-pinyon), cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-parchment);
+  color: var(--ink-charcoal);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  background-color: var(--bg-parchment);
+  color: var(--ink-charcoal);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(214, 181, 114, 0.34);
+  color: #1C1917;
+}
+
+@layer components {
+  .tabular-nums {
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+  }
+
+  .font-editorial {
+    font-family: var(--font-cormorant), Georgia, serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+  }
+
+  .price-figure {
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.015em;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+  }
+
+  .font-signature {
+    font-family: var(--font-pinyon), cursive;
+  }
+
+  /* Layered carefully without overriding position utilities (fixed/relative/absolute) */
+  .paper-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.036;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+}
+
+@keyframes celestialSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-celestial-slow {
+  animation: celestialSpin 68s linear infinite;
+}
+
+.animate-celestial-reverse {
+  animation: celestialSpin 96s linear infinite reverse;
+}
+
+@keyframes marqueeSlide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlide 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-celestial-slow,
+  .animate-celestial-reverse,
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5EFE4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(158, 123, 59, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(158, 123, 59, 0.65);
+}

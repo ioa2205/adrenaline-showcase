@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" fill="#171314" />
+  <circle cx="32" cy="32" r="24" stroke="#B58863" stroke-width="1" stroke-opacity="0.72" />
+  <circle cx="32" cy="8" r="2" fill="#B58863" />
+  <text
+    x="32"
+    y="40"
+    text-anchor="middle"
+    fill="#FAF7F2"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-weight="400"
+    font-size="22"
+    letter-spacing="2"
+  >
+    SF
+  </text>
+</svg>

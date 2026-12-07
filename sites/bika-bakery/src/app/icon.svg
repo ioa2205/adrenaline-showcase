@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <circle cx="32" cy="32" r="32" fill="#FBF7F4" />
+  <path
+    d="M12 36C21 26 39 20 53 26C48 39 32 46 15 41C13 40 11 38 12 36Z"
+    fill="#E87EA1"
+    fill-opacity="0.72"
+  />
+  <text
+    x="32"
+    y="41"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-style="italic"
+    font-weight="600"
+    font-size="30"
+    fill="#231412"
+  >
+    B
+  </text>
+</svg>
