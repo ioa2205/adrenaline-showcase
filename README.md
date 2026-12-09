@@ -1,6 +1,6 @@
 # Adrenaline — boutique websites for Tashkent businesses
 
-Five concept websites designed and built for local businesses in Tashkent: dessert shops, a bakery and florists. Each one has its own creative concept, palette, typography and motion. They all share a fast, mobile-first engine.
+Six concept websites designed and built for local businesses in Tashkent: dessert shops, a bakery, florists and a menswear store. Each one has its own creative concept, palette, typography and motion. They all share a fast, mobile-first engine.
 
 | Site | Business | Live demo | Code |
 |---|---|---|---|
@@ -9,11 +9,12 @@ Five concept websites designed and built for local businesses in Tashkent: desse
 | **Bika Bakery** | Café-confectionery, artisan bakery | [bika-three.vercel.app](https://bika-three.vercel.app) | [`sites/bika-bakery`](sites/bika-bakery) |
 | **Samo Flowers** | Florist, bouquet delivery | [atelier-flora-demo.vercel.app](https://atelier-flora-demo.vercel.app) | [`sites/samo-flowers`](sites/samo-flowers) |
 | **Splendoro** | Gift desserts, confiserie | [maison-dessert-demo.vercel.app](https://maison-dessert-demo.vercel.app) | [`sites/splendoro`](sites/splendoro) |
+| **KINGSMAN** | Menswear: Classic tailoring and a Sport line | [kingsman-taupe.vercel.app](https://kingsman-taupe.vercel.app) | [`sites/kingsman`](sites/kingsman) |
 
 ## What every site includes
 
 - Three languages, fully translated: Russian (default), Uzbek and English.
-- Product catalog, cart and gift-box builders, with undo, empty states and validation.
+- Product catalog and cart, with undo, empty states and validation; gift-box builders where the business needs them.
 - Orders go to the business's Telegram as a prefilled message. Click and Payme are shown as ready to connect.
 - Mobile first, tested at 390, 768 and 1440 px wide.
 - Smooth, purposeful motion: GSAP ScrollTrigger, Lenis smooth scroll, Three.js scenes and Framer Motion. It respects `prefers-reduced-motion`.

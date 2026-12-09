@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="sport"><path d="M64 28V64H28Z"/></clipPath>
+    <path id="k" d="M10 12h16v2.4h-4V49.6h4V52H10v-2.4h4V14.4h-4ZM22 34.2 41.6 14.4H39V12h11v2.4h-2.8L24 37.2ZM27.6 30.4 33 25.8 51.2 49.6H54V52H41v-2.4h2.6Z"/>
+  </defs>
+  <rect width="64" height="64" fill="#e0e4e7"/>
+  <path d="M64 28V64H28Z" fill="#15171a"/>
+  <use href="#k" fill="#111418"/>
+  <use href="#k" fill="#eceeef" clip-path="url(#sport)"/>
+  <path d="M24.5 64 64 24.5" stroke="#a8875a" stroke-width="1.6" stroke-dasharray="3.2 2.2"/>
+</svg>

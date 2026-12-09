@@ -1,0 +1,1270 @@
+{
+ "/images/p/114-0.webp": {
+  "box": {
+   "bottom": 0.8527,
+   "collar": 0.5,
+   "left": 0.11,
+   "right": 0.8892,
+   "top": 0.1267
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/114-1.webp": {
+  "h": 1500,
+  "kind": "detail",
+  "tone": "#796b6f",
+  "w": 1200
+ },
+ "/images/p/114-2.webp": {
+  "h": 1500,
+  "kind": "detail",
+  "tone": "#68585b",
+  "w": 1200
+ },
+ "/images/p/187-0.webp": {
+  "box": {
+   "bottom": 0.7882,
+   "collar": 0.3653,
+   "left": 0.038,
+   "right": 0.9676,
+   "top": 0.2393
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/187-1.webp": {
+  "box": {
+   "bottom": 0.8892,
+   "collar": 0.4995,
+   "left": 0.188,
+   "right": 0.8259,
+   "top": 0.1002
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/187-2.webp": {
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/187-3.webp": {
+  "box": {
+   "bottom": 0.8828,
+   "collar": 0.2907,
+   "left": 0.0657,
+   "right": 0.9472,
+   "top": 0.1213
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/187-4.webp": {
+  "h": 1237,
+  "kind": "detail",
+  "tone": "#504b4b",
+  "w": 1080
+ },
+ "/images/p/188-0.webp": {
+  "box": {
+   "bottom": 0.7656,
+   "collar": 0.3176,
+   "left": 0.0481,
+   "right": 0.9528,
+   "top": 0.2514
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/188-1.webp": {
+  "box": {
+   "bottom": 0.8723,
+   "collar": 0.5009,
+   "left": 0.2111,
+   "right": 0.8046,
+   "top": 0.1261
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/188-2.webp": {
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/188-3.webp": {
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/188-4.webp": {
+  "h": 1237,
+  "kind": "detail",
+  "tone": "#4f4f4f",
+  "w": 1080
+ },
+ "/images/p/2032-0.webp": {
+  "box": {
+   "bottom": 0.8353,
+   "collar": 0.3537,
+   "left": 0.0675,
+   "right": 0.9542,
+   "top": 0.0987
+  },
+  "h": 1500,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2032-1.webp": {
+  "box": {
+   "bottom": 0.8527,
+   "collar": 0.505,
+   "left": 0.12,
+   "right": 0.8808,
+   "top": 0.088
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2032-2.webp": {
+  "box": {
+   "bottom": 0.8313,
+   "collar": 0.4975,
+   "left": 0.12,
+   "right": 0.88,
+   "top": 0.11
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2032-3.webp": {
+  "box": {
+   "bottom": 0.894,
+   "collar": 0.4996,
+   "left": 0.1092,
+   "right": 0.8892,
+   "top": 0.072
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2032-4.webp": {
+  "box": {
+   "bottom": 0.814,
+   "collar": 0.5093,
+   "left": 0.045,
+   "right": 0.9783,
+   "top": 0.176
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2047-0.webp": {
+  "box": {
+   "bottom": 0.8313,
+   "collar": 0.4992,
+   "left": 0.1183,
+   "right": 0.8792,
+   "top": 0.1087
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2049-0.webp": {
+  "box": {
+   "bottom": 0.8313,
+   "collar": 0.5,
+   "left": 0.1183,
+   "right": 0.8792,
+   "top": 0.1087
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2063-0.webp": {
+  "box": {
+   "bottom": 0.9373,
+   "collar": 0.5021,
+   "left": 0.11,
+   "right": 0.8892,
+   "top": 0.042
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2063-1.webp": {
+  "box": {
+   "bottom": 0.906,
+   "collar": 0.5,
+   "left": 0.11,
+   "right": 0.8892,
+   "top": 0.0733
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2063-2.webp": {
+  "h": 1500,
+  "kind": "detail",
+  "tone": "#4a4a4b",
+  "w": 1200
+ },
+ "/images/p/2063-3.webp": {
+  "h": 1500,
+  "kind": "detail",
+  "tone": "#434447",
+  "w": 1200
+ },
+ "/images/p/2066-0.webp": {
+  "box": {
+   "bottom": 0.8707,
+   "collar": 0.5071,
+   "left": 0.11,
+   "right": 0.8892,
+   "top": 0.108
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2066-1.webp": {
+  "box": {
+   "bottom": 0.8727,
+   "collar": 0.4996,
+   "left": 0.11,
+   "right": 0.8892,
+   "top": 0.1067
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2066-2.webp": {
+  "h": 1500,
+  "kind": "detail",
+  "tone": "#4c4644",
+  "w": 1200
+ },
+ "/images/p/2096-0.webp": {
+  "box": {
+   "bottom": 0.7656,
+   "collar": 0.399,
+   "left": 0.0556,
+   "right": 0.9417,
+   "top": 0.2482
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2096-1.webp": {
+  "box": {
+   "bottom": 0.8561,
+   "collar": 0.4865,
+   "left": 0.2148,
+   "right": 0.7907,
+   "top": 0.139
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2096-2.webp": {
+  "box": {
+   "bottom": 0.6944,
+   "collar": 0.335,
+   "left": 0.0352,
+   "right": 0.9426,
+   "top": 0.3096
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2096-3.webp": {
+  "box": {
+   "bottom": 0.8909,
+   "collar": 0.2958,
+   "left": 0.1157,
+   "right": 0.8917,
+   "top": 0.0865
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2097-0.webp": {
+  "box": {
+   "bottom": 0.7866,
+   "collar": 0.3444,
+   "left": 0.0444,
+   "right": 0.9574,
+   "top": 0.2474
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2097-1.webp": {
+  "box": {
+   "bottom": 0.8933,
+   "collar": 0.4897,
+   "left": 0.1704,
+   "right": 0.813,
+   "top": 0.0994
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2097-2.webp": {
+  "box": {
+   "bottom": 0.6815,
+   "collar": 0.3122,
+   "left": 0.0648,
+   "right": 0.9426,
+   "top": 0.3201
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2097-3.webp": {
+  "box": {
+   "bottom": 0.8804,
+   "collar": 0.4111,
+   "left": 0.0852,
+   "right": 0.9296,
+   "top": 0.1326
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2097-4.webp": {
+  "box": {
+   "bottom": 0.9143,
+   "collar": 0.9,
+   "left": 0.112,
+   "right": 0.9991,
+   "top": 0.0404
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2106-0.webp": {
+  "box": {
+   "bottom": 0.8607,
+   "collar": 0.5,
+   "left": 0.12,
+   "right": 0.8792,
+   "top": 0.0787
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2107-0.webp": {
+  "box": {
+   "bottom": 0.864,
+   "collar": 0.5017,
+   "left": 0.12,
+   "right": 0.88,
+   "top": 0.0747
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2114-0.webp": {
+  "box": {
+   "bottom": 0.8553,
+   "collar": 0.5,
+   "left": 0.11,
+   "right": 0.8892,
+   "top": 0.1247
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2159-0.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#bfc6bd",
+  "w": 928
+ },
+ "/images/p/2174-0.webp": {
+  "box": {
+   "bottom": 0.8667,
+   "collar": 0.4992,
+   "left": 0.11,
+   "right": 0.8892,
+   "top": 0.1127
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2205-0.webp": {
+  "box": {
+   "bottom": 0.946,
+   "collar": 0.6508,
+   "left": 0.2892,
+   "right": 0.9317,
+   "top": 0.0
+  },
+  "h": 1500,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2205-1.webp": {
+  "box": {
+   "bottom": 0.9993,
+   "collar": 0.7059,
+   "left": 0.1583,
+   "right": 0.8375,
+   "top": 0.0
+  },
+  "h": 1500,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2205-2.webp": {
+  "h": 1500,
+  "kind": "detail",
+  "tone": "#60617d",
+  "w": 1200
+ },
+ "/images/p/2232-0.webp": {
+  "box": {
+   "bottom": 0.7769,
+   "collar": 0.3318,
+   "left": 0.0537,
+   "right": 0.9426,
+   "top": 0.2563
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2232-1.webp": {
+  "box": {
+   "bottom": 0.8795,
+   "collar": 0.5129,
+   "left": 0.2111,
+   "right": 0.8287,
+   "top": 0.135
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2232-2.webp": {
+  "box": {
+   "bottom": 0.6766,
+   "collar": 0.3715,
+   "left": 0.0741,
+   "right": 0.9472,
+   "top": 0.3492
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2232-3.webp": {
+  "box": {
+   "bottom": 0.8682,
+   "collar": 0.2824,
+   "left": 0.1009,
+   "right": 0.8926,
+   "top": 0.1641
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2232-4.webp": {
+  "h": 1237,
+  "kind": "detail",
+  "tone": "#5d5f66",
+  "w": 1080
+ },
+ "/images/p/2235-0.webp": {
+  "box": {
+   "bottom": 0.7639,
+   "collar": 0.2651,
+   "left": 0.0454,
+   "right": 0.9611,
+   "top": 0.2813
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2235-1.webp": {
+  "box": {
+   "bottom": 0.6621,
+   "collar": 0.2923,
+   "left": 0.0306,
+   "right": 0.988,
+   "top": 0.3112
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2235-2.webp": {
+  "box": {
+   "bottom": 0.8795,
+   "collar": 0.4837,
+   "left": 0.1639,
+   "right": 0.8343,
+   "top": 0.08
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2235-3.webp": {
+  "box": {
+   "bottom": 0.9014,
+   "collar": 0.3199,
+   "left": 0.0417,
+   "right": 0.9491,
+   "top": 0.1568
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2237-0.webp": {
+  "box": {
+   "bottom": 0.7656,
+   "collar": 0.337,
+   "left": 0.0269,
+   "right": 0.9574,
+   "top": 0.2765
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2237-1.webp": {
+  "box": {
+   "bottom": 0.958,
+   "collar": 0.4869,
+   "left": 0.0157,
+   "right": 0.8704,
+   "top": 0.0477
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2237-2.webp": {
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2237-3.webp": {
+  "box": {
+   "bottom": 0.8989,
+   "collar": 0.2699,
+   "left": 0.037,
+   "right": 0.9352,
+   "top": 0.1213
+  },
+  "h": 1237,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1080
+ },
+ "/images/p/2237-4.webp": {
+  "h": 1237,
+  "kind": "detail",
+  "tone": "#635e5d",
+  "w": 1080
+ },
+ "/images/p/2240-0.webp": {
+  "box": {
+   "bottom": 0.8953,
+   "collar": 0.5001,
+   "left": 0.11,
+   "right": 0.89,
+   "top": 0.0733
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2242-0.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#899197",
+  "w": 928
+ },
+ "/images/p/2247-0.webp": {
+  "box": {
+   "bottom": 0.684,
+   "collar": 0.2852,
+   "left": 0.0567,
+   "right": 0.8992,
+   "top": 0.278
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2247-1.webp": {
+  "box": {
+   "bottom": 0.802,
+   "collar": 0.4562,
+   "left": 0.1933,
+   "right": 0.7942,
+   "top": 0.1093
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2247-2.webp": {
+  "box": {
+   "bottom": 0.6073,
+   "collar": 0.3667,
+   "left": 0.07,
+   "right": 0.9025,
+   "top": 0.3453
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2247-3.webp": {
+  "box": {
+   "bottom": 0.8167,
+   "collar": 0.7204,
+   "left": 0.07,
+   "right": 0.8958,
+   "top": 0.14
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2254-0.webp": {
+  "box": {
+   "bottom": 0.8913,
+   "collar": 0.4954,
+   "left": 0.11,
+   "right": 0.8892,
+   "top": 0.088
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2277-0.webp": {
+  "box": {
+   "bottom": 0.936,
+   "collar": 0.4988,
+   "left": 0.3275,
+   "right": 0.6717,
+   "top": 0.052
+  },
+  "h": 1500,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2277-1.webp": {
+  "box": {
+   "bottom": 0.9993,
+   "collar": 0.5017,
+   "left": 0.1892,
+   "right": 0.81,
+   "top": 0.0413
+  },
+  "h": 1500,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2277-2.webp": {
+  "box": {
+   "bottom": 0.9993,
+   "collar": 0.5429,
+   "left": 0.2425,
+   "right": 0.7575,
+   "top": 0.0407
+  },
+  "h": 1500,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2277-3.webp": {
+  "box": {
+   "bottom": 0.9993,
+   "collar": 0.4596,
+   "left": 0.2958,
+   "right": 0.7042,
+   "top": 0.0433
+  },
+  "h": 1500,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2277-4.webp": {
+  "box": {
+   "bottom": 0.9367,
+   "collar": 0.4921,
+   "left": 0.3267,
+   "right": 0.6725,
+   "top": 0.052
+  },
+  "h": 1500,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2280-0.webp": {
+  "box": {
+   "bottom": 0.9367,
+   "collar": 0.5012,
+   "left": 0.3208,
+   "right": 0.6783,
+   "top": 0.052
+  },
+  "h": 1500,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2280-1.webp": {
+  "box": {
+   "bottom": 0.9993,
+   "collar": 0.515,
+   "left": 0.1958,
+   "right": 0.8033,
+   "top": 0.0427
+  },
+  "h": 1500,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2280-2.webp": {
+  "box": {
+   "bottom": 0.9993,
+   "collar": 0.4662,
+   "left": 0.2533,
+   "right": 0.7458,
+   "top": 0.0427
+  },
+  "h": 1500,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2280-3.webp": {
+  "box": {
+   "bottom": 0.9993,
+   "collar": 0.4475,
+   "left": 0.2458,
+   "right": 0.7533,
+   "top": 0.0467
+  },
+  "h": 1500,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2280-4.webp": {
+  "box": {
+   "bottom": 0.9367,
+   "collar": 0.4938,
+   "left": 0.3242,
+   "right": 0.6758,
+   "top": 0.052
+  },
+  "h": 1500,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2295-0.webp": {
+  "box": {
+   "bottom": 0.8533,
+   "collar": 0.5021,
+   "left": 0.1192,
+   "right": 0.8792,
+   "top": 0.086
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2295-1.webp": {
+  "h": 1500,
+  "kind": "detail",
+  "tone": "#737378",
+  "w": 1200
+ },
+ "/images/p/2307-0.webp": {
+  "box": {
+   "bottom": 0.85,
+   "collar": 0.4938,
+   "left": 0.1192,
+   "right": 0.8808,
+   "top": 0.0893
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2307-1.webp": {
+  "h": 1500,
+  "kind": "detail",
+  "tone": "#404355",
+  "w": 1200
+ },
+ "/images/p/2311-0.webp": {
+  "box": {
+   "bottom": 0.89,
+   "collar": 0.4946,
+   "left": 0.1617,
+   "right": 0.8367,
+   "top": 0.0493
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2311-1.webp": {
+  "h": 1500,
+  "kind": "detail",
+  "tone": "#585454",
+  "w": 1200
+ },
+ "/images/p/2312-0.webp": {
+  "box": {
+   "bottom": 0.8327,
+   "collar": 0.4975,
+   "left": 0.12,
+   "right": 0.8792,
+   "top": 0.1073
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2312-1.webp": {
+  "h": 1500,
+  "kind": "detail",
+  "tone": "#cabebb",
+  "w": 1200
+ },
+ "/images/p/2313-0.webp": {
+  "box": {
+   "bottom": 0.8653,
+   "collar": 0.5,
+   "left": 0.1192,
+   "right": 0.8792,
+   "top": 0.0747
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2313-1.webp": {
+  "h": 1500,
+  "kind": "detail",
+  "tone": "#52494b",
+  "w": 1200
+ },
+ "/images/p/2346-0.webp": {
+  "box": {
+   "bottom": 0.8133,
+   "collar": 0.4988,
+   "left": 0.12,
+   "right": 0.88,
+   "top": 0.124
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2347-0.webp": {
+  "box": {
+   "bottom": 0.84,
+   "collar": 0.4996,
+   "left": 0.1192,
+   "right": 0.8792,
+   "top": 0.0987
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2348-0.webp": {
+  "box": {
+   "bottom": 0.89,
+   "collar": 0.4992,
+   "left": 0.3033,
+   "right": 0.695,
+   "top": 0.05
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2348-1.webp": {
+  "h": 1500,
+  "kind": "detail",
+  "tone": "#9e9f9f",
+  "w": 1200
+ },
+ "/images/p/2348-2.webp": {
+  "h": 1500,
+  "kind": "detail",
+  "tone": "#9e9e9e",
+  "w": 1200
+ },
+ "/images/p/2350-0.webp": {
+  "box": {
+   "bottom": 0.9367,
+   "collar": 0.5158,
+   "left": 0.3433,
+   "right": 0.6525,
+   "top": 0.0487
+  },
+  "h": 1500,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2350-1.webp": {
+  "box": {
+   "bottom": 0.9993,
+   "collar": 0.4783,
+   "left": 0.2517,
+   "right": 0.7483,
+   "top": 0.038
+  },
+  "h": 1500,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2352-0.webp": {
+  "box": {
+   "bottom": 0.934,
+   "collar": 0.5242,
+   "left": 0.3567,
+   "right": 0.6458,
+   "top": 0.0493
+  },
+  "h": 1500,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2352-1.webp": {
+  "box": {
+   "bottom": 0.9993,
+   "collar": 0.5108,
+   "left": 0.2517,
+   "right": 0.7533,
+   "top": 0.038
+  },
+  "h": 1500,
+  "kind": "white",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2390-0.webp": {
+  "box": {
+   "bottom": 0.8313,
+   "collar": 0.4954,
+   "left": 0.12,
+   "right": 0.8792,
+   "top": 0.1073
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2395-0.webp": {
+  "box": {
+   "bottom": 0.8907,
+   "collar": 0.4933,
+   "left": 0.1942,
+   "right": 0.8042,
+   "top": 0.05
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ },
+ "/images/p/2398-0.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#bfb4a7",
+  "w": 928
+ },
+ "/images/p/2401-0.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#978e85",
+  "w": 928
+ },
+ "/images/p/2406-0.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#a2978a",
+  "w": 928
+ },
+ "/images/p/2406-1.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#c7beb5",
+  "w": 928
+ },
+ "/images/p/2406-2.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#a9a196",
+  "w": 928
+ },
+ "/images/p/2408-0.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#9f968e",
+  "w": 928
+ },
+ "/images/p/2408-1.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#9b928a",
+  "w": 928
+ },
+ "/images/p/2410-0.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#999988",
+  "w": 928
+ },
+ "/images/p/2410-1.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#b3b2a7",
+  "w": 928
+ },
+ "/images/p/2410-2.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#b0b0a3",
+  "w": 928
+ },
+ "/images/p/2412-0.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#cdc5bd",
+  "w": 928
+ },
+ "/images/p/2414-0.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#aca297",
+  "w": 928
+ },
+ "/images/p/2422-0.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#c5c5c5",
+  "w": 928
+ },
+ "/images/p/2423-0.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#cecdc8",
+  "w": 928
+ },
+ "/images/p/2424-0.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#a3a4a2",
+  "w": 928
+ },
+ "/images/p/2425-0.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#ababab",
+  "w": 928
+ },
+ "/images/p/2425-1.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#c7c7c7",
+  "w": 928
+ },
+ "/images/p/2425-2.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#bbbbbb",
+  "w": 928
+ },
+ "/images/p/2430-0.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#afc2cb",
+  "w": 928
+ },
+ "/images/p/2433-0.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#c1b9af",
+  "w": 928
+ },
+ "/images/p/2433-1.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#c7bfb4",
+  "w": 928
+ },
+ "/images/p/2433-2.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#d3cbc2",
+  "w": 928
+ },
+ "/images/p/2434-0.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#c3cdd4",
+  "w": 928
+ },
+ "/images/p/2434-1.webp": {
+  "h": 1152,
+  "kind": "studio",
+  "tone": "#d6dee4",
+  "w": 928
+ },
+ "/images/p/51-0.webp": {
+  "h": 1500,
+  "kind": "figure",
+  "tone": "#e0e4e7",
+  "w": 844
+ },
+ "/images/p/51-1.webp": {
+  "h": 1500,
+  "kind": "detail",
+  "tone": "#454d64",
+  "w": 844
+ },
+ "/images/p/51-2.webp": {
+  "h": 1500,
+  "kind": "figure",
+  "tone": "#e0e4e7",
+  "w": 844
+ },
+ "/images/p/51-3.webp": {
+  "h": 1500,
+  "kind": "detail",
+  "tone": "#4b5368",
+  "w": 844
+ },
+ "/images/p/62-0.webp": {
+  "box": {
+   "bottom": 0.9033,
+   "collar": 0.5,
+   "left": 0.11,
+   "right": 0.8892,
+   "top": 0.0753
+  },
+  "h": 1500,
+  "kind": "chalk",
+  "tone": "#e0e4e7",
+  "w": 1200
+ }
+}
