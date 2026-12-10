@@ -152,6 +152,11 @@ dd,
 li {
   text-wrap: pretty;
 }
+/* short captions: balance so a long last word never sits alone */
+.sport-cell .t-small,
+.rail-name {
+  text-wrap: balance;
+}
 html.lenis,
 html.lenis body {
   height: auto;
@@ -427,8 +432,10 @@ html.lenis body {
     grid-column: 5 / span 4;
     justify-self: center;
     position: relative;
-    display: flex;
-    gap: 36px;
+    /* fixed columns: link positions never depend on glyph widths, so a font swap shifts nothing (CLS 0) */
+    display: grid;
+    grid-template-columns: repeat(3, 96px);
+    justify-items: start;
   }
   .nav-link {
     font-size: 15px;
@@ -921,7 +928,7 @@ html.lenis body {
 }
 .suit-name {
   margin-top: 10px;
-  max-width: 15ch;
+  max-width: 18ch;
 }
 .suit-meta {
   display: flex;
