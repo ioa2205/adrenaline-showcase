@@ -767,7 +767,8 @@ html.lenis body {
 }
 .hero-link-line {
   color: var(--fg-2);
-  max-width: 17ch; /* wraps before the seam crosses it on phones */
+  max-width: 15ch; /* wraps well clear of the seam on phones */
+  text-wrap: balance;
 }
 @media (min-width: 48rem) {
   .hero-link-line {
