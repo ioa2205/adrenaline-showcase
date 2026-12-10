@@ -2,7 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import Lenis from "lenis";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/motion";
 import { prefersReducedMotion, scrollState, setLenis } from "@/lib/scroll";
 import { useLang } from "@/state/lang";
 

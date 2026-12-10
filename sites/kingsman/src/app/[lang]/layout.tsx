@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Fira_Sans, Fira_Sans_Extra_Condensed, Prata } from "next/font/google";
+import { Fira_Sans, Fira_Sans_Extra_Condensed, Noto_Serif_Display } from "next/font/google";
 import type { Lang } from "@/data/brand";
 import { META, langPath } from "@/data/meta";
 import { LANGS } from "@/data/translations";
 import "../globals.css";
 
-const prata = Prata({ weight: "400", subsets: ["latin", "cyrillic"], variable: "--font-prata", display: "swap" });
+// Didone for the Classic edition: variable weight and width, so display sizes can go hairline and narrow.
+const didone = Noto_Serif_Display({ subsets: ["latin", "cyrillic"], axes: ["wdth"], variable: "--font-didone", display: "swap" });
+const didoneItalic = Noto_Serif_Display({ subsets: ["latin", "latin-ext", "cyrillic"], style: "italic", weight: "300", variable: "--font-didone-i", display: "swap", preload: false });
 const firaXc = Fira_Sans_Extra_Condensed({
   weight: "900",
   style: "italic",
@@ -58,7 +60,7 @@ const VW = `(function(){var d=document.documentElement;function s(){d.style.setP
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const lang = asLang((await params).lang);
   return (
-    <html lang={lang} className={`${prata.variable} ${firaXc.variable} ${fira.variable}`}>
+    <html lang={lang} className={`${didone.variable} ${didoneItalic.variable} ${firaXc.variable} ${fira.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: VW }} />
       </head>

@@ -1,90 +1,70 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { prefersReducedMotion } from "@/lib/scroll";
-import { polygonCss, seamSources, signedDist, sportPolygon, type Seam, type Vec } from "@/lib/seam";
+import { ScrollTrigger, clamp, damp, gsap, prefersReducedMotion } from "@/lib/motion";
+import { polygonCss, seamSources, type Vec } from "@/lib/seam";
 import { useLang } from "@/state/lang";
 
-const A = 0.3; // seam lean, radians
-const N: Vec = { x: Math.cos(A), y: -Math.sin(A) }; // points into the Sport side (right of the cut)
-const T: Vec = { x: Math.sin(A), y: Math.cos(A) };
+const smooth = (x: number) => x * x * (3 - 2 * x);
+// Fixed fray: the same tear every time (seeded), never Math.random on render.
+const FRAY = Array.from({ length: 64 }, (_, i) => {
+  const s = Math.sin(i * 12.9898 + 4.1) * 43758.5453;
+  return (s - Math.floor(s)) * 2 - 1;
+});
 
-/** Edge points of the Sport region with a pinked (zig-zag) cut along the seam. */
-function pinked(seam: Seam, w: number, h: number): Vec[] {
-  const poly = sportPolygon(seam, w, h);
-  const out: Vec[] = [];
-  for (let i = 0; i < poly.length; i++) {
-    const a = poly[i];
-    const b = poly[(i + 1) % poly.length];
-    out.push(a);
-    if (Math.abs(signedDist(seam, a.x, a.y)) < 0.5 && Math.abs(signedDist(seam, b.x, b.y)) < 0.5) {
-      const len = Math.hypot(b.x - a.x, b.y - a.y);
-      const steps = Math.floor(len / 5);
-      for (let k = 1; k < steps; k++) {
-        const t = k / steps;
-        const off = k % 2 ? 2.2 : -2.2;
-        out.push({ x: a.x + (b.x - a.x) * t + seam.N.x * off, y: a.y + (b.y - a.y) * t + seam.N.y * off });
-      }
-    }
-  }
-  return out;
-}
-
-const split = (s: string) => {
-  const words = s.split(/[\s ]+/);
-  return [words.slice(0, -1).join(" "), words[words.length - 1]];
-};
-
-/** The cut: scroll tears the Classic page along a seam and the Sport edition shows through. */
+/**
+ * Classic → Sport. Scroll tears the chalk page from the top down along a frayed line;
+ * the graphite page underneath is already there.
+ */
 export function Cut() {
   const { t } = useLang();
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const layerB = useRef<HTMLDivElement>(null);
-  const brass = useRef<SVGLineElement>(null);
-  const zig = useRef<SVGPolylineElement>(null);
+  const left = useRef<HTMLDivElement>(null);
+  const right = useRef<HTMLDivElement>(null);
+  const under = useRef<HTMLDivElement>(null);
+  const edges = useRef<SVGPathElement>(null);
 
   useEffect(() => {
     const el = section.current!;
     const box = stage.current!;
-    const b = layerB.current!;
     const reduced = prefersReducedMotion();
     const st = ScrollTrigger.create({ trigger: el, start: "top top", end: "bottom bottom" });
-    let seam: Seam = { P: { x: 1e5, y: 0 }, N };
-    const unreg = seamSources.add({ el: box, get: () => seam });
+    let gap: Vec[] = [];
+    let k = 0;
+    const unreg = seamSources.add({ el: box, get: () => (k < 0.002 ? "classic" : k > 0.998 ? "sport" : [gap]) });
 
-    let last = -1;
     let p = 0;
-    const tick = () => {
-      p += (st.progress - p) * (reduced ? 1 : 0.18);
-      if (Math.abs(st.progress - p) < 1e-4) p = st.progress;
+    let lastKey = "";
+    const tick = (_t: number, ms: number) => {
+      p = reduced ? st.progress : damp(p, st.progress, 8, Math.min(ms, 48) / 1000);
+      k = reduced ? (p > 0.5 ? 1 : 0) : clamp((p - 0.12) / 0.72, 0, 1);
       const W = box.clientWidth;
       const H = box.clientHeight;
-      const ext = (H / 2) * Math.tan(A) + 40;
-      // Hold the clean page a moment, tear across, hold the dark page.
-      const k = Math.min(1, Math.max(0, (p - 0.12) / 0.7));
-      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-      const x = W + ext - e * (W + 2 * ext);
-      const key = Math.round(x * 4) + W * 1e4 + H;
-      if (key === last) return;
-      last = key;
-      seam = { P: { x, y: H / 2 }, N };
-      const poly = pinked(seam, W, H);
-      b.style.clipPath = polygonCss(poly, W, H);
-      // Two rows of stitches, sewn either side of the cut.
-      const L = Math.hypot(W, H);
-      const c = { x: x - N.x * 9, y: H / 2 - N.y * 9 };
-      brass.current?.setAttribute("x1", String(c.x - T.x * L));
-      brass.current?.setAttribute("y1", String(c.y - T.y * L));
-      brass.current?.setAttribute("x2", String(c.x + T.x * L));
-      brass.current?.setAttribute("y2", String(c.y + T.y * L));
-      const pts: string[] = [];
-      for (let s = -L, i = 0; s <= L; s += 3.5, i++) {
-        const d = 10 + (i % 2 ? 3 : -3);
-        pts.push(`${(x + N.x * d + T.x * s).toFixed(1)},${(H / 2 + N.y * d + T.y * s).toFixed(1)}`);
+      const key = `${k.toFixed(4)}:${W}:${H}`;
+      if (key === lastKey) return;
+      lastKey = key;
+
+      const n = 28;
+      const L: Vec[] = [];
+      const R: Vec[] = [];
+      for (let i = 0; i <= n; i++) {
+        const y = (i / n) * H;
+        const ex = W * (0.56 - 0.12 * (y / H)) + FRAY[i] * Math.min(16, W * 0.025);
+        const g = smooth(clamp(k * 1.7 - (y / H) * 0.7, 0, 1));
+        L.push({ x: ex - g * (ex + 60), y });
+        R.push({ x: ex + g * (W - ex + 60), y });
       }
-      zig.current?.setAttribute("points", pts.join(" "));
+      gap = [...L, ...R.slice().reverse()];
+      left.current!.style.clipPath = polygonCss([{ x: -2, y: -2 }, ...L.map((v, i) => (i === 0 ? { x: v.x, y: -2 } : i === n ? { x: v.x, y: H + 2 } : v)), { x: -2, y: H + 2 }]);
+      right.current!.style.clipPath = polygonCss([...R.map((v, i) => (i === 0 ? { x: v.x, y: -2 } : i === n ? { x: v.x, y: H + 2 } : v)), { x: W + 2, y: H + 2 }, { x: W + 2, y: -2 }]);
+      if (!reduced) {
+        left.current!.style.transform = `rotate(${(-k * 2.2).toFixed(3)}deg)`;
+        right.current!.style.transform = `rotate(${(k * 2.2).toFixed(3)}deg)`;
+        under.current!.style.transform = `scale(${(0.94 + k * 0.06).toFixed(4)})`;
+      }
+      const d = (pts: Vec[]) => `M${pts.map((v) => `${v.x.toFixed(1)} ${v.y.toFixed(1)}`).join("L")}`;
+      edges.current?.setAttribute("d", k > 0.002 && k < 0.998 ? `${d(L)}${d(R)}` : "");
     };
     gsap.ticker.add(tick);
     return () => {
@@ -94,41 +74,28 @@ export function Cut() {
     };
   }, []);
 
-  const [a1, a2] = split(t.cut.a);
-  const [b1, b2] = split(t.cut.b);
+  const sheet = (
+    <div className="cut-sheet k-grid" aria-hidden="true">
+      <p className="cut-a f-didone">{t.cut.a}</p>
+    </div>
+  );
 
   return (
-    <section ref={section} id="cut" data-theme="classic" className="cut surface relative" aria-label={`${t.cut.a} ${t.cut.b}`}>
+    <section ref={section} id="cut" data-section="cut" data-theme="classic" className="cut" aria-label={`${t.cut.a} ${t.cut.b}`}>
       <div ref={stage} className="cut-pin">
-        <div className="cut-layer" aria-hidden="true">
-          <div className="k-grid h-full grid-rows-[auto_1fr]">
-            <p className="t-micro col-span-full flex justify-between pt-[calc(var(--nav-h)+24px)] text-[var(--accent-ink)]">
-              <span>{t.edition.classic}</span>
-              <span className="text-[var(--fg-2)]">Classic</span>
-            </p>
-            <p className="f-serif t-display col-span-full optical-l mt-[6svh] self-start">
-              {a1}
-              <br />
-              {a2}
-            </p>
+        <div data-theme="sport" className="cut-under surface">
+          <div ref={under} className="cut-under-in k-grid" aria-hidden="true">
+            <p className="cut-b f-cond">{t.cut.b}</p>
           </div>
         </div>
-        <div ref={layerB} data-theme="sport" className="cut-layer surface" aria-hidden="true" style={{ clipPath: "inset(0 0 100% 0)" }}>
-          <div className="k-grid h-full grid-rows-[auto_1fr]">
-            <p className="t-micro col-span-full flex justify-between pt-[calc(var(--nav-h)+24px)] text-[var(--accent-ink)]">
-              <span>{t.edition.sport}</span>
-              <span className="text-[var(--fg-2)]">Sport</span>
-            </p>
-            <p className="f-cond t-display col-span-full self-end pb-[calc(var(--m)+2svh)] text-right">
-              {b1}
-              <br />
-              {b2}
-            </p>
-          </div>
+        <div ref={left} className="cut-half surface" style={{ transformOrigin: "0 0" }}>
+          {sheet}
         </div>
-        <svg className="cut-stitches pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
-          <line ref={brass} className="cut-brass" />
-          <polyline ref={zig} className="cut-zig" />
+        <div ref={right} className="cut-half surface" style={{ transformOrigin: "100% 0", clipPath: "inset(0 0 0 100%)" }}>
+          {sheet}
+        </div>
+        <svg className="cut-edges" aria-hidden="true">
+          <path ref={edges} />
         </svg>
       </div>
     </section>

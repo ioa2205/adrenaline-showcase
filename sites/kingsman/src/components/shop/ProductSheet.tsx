@@ -70,7 +70,10 @@ function Sheet({ p }: { p: Product }) {
     }
     const imgs = gallery.current?.querySelectorAll("img");
     const img = imgs?.[wide ? 0 : slide] ?? imgs?.[0];
-    if (img) flyBus.emit({ src: photoUrl(p.photos[wide ? 0 : slide] ?? p.photos[0]), from: img.getBoundingClientRect() });
+    if (img) {
+      const ph = p.photos[wide ? 0 : slide] ?? p.photos[0];
+      flyBus.emit({ src: photoUrl(ph), from: img.getBoundingClientRect(), tone: ph.tone });
+    }
     setAdded(true);
     announceBus.emit(t.bag.added(`${p.name[lang]}, ${t.bag.size(size)}`));
   };

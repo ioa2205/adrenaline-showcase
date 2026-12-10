@@ -516,17 +516,16 @@ export const product = (id: number) => {
 export const inStock = (p: Product) => p.sizes.some((s) => s.stock > 0);
 
 // Section line-ups (order is the edit).
-export const FIGURE_IDS = [2352, 2280, 2350, 2277, 2205, 51];
+export const SUIT_IDS = [2352, 2350, 2280, 2277];
 export const RAIL_GROUPS: { family: Family; ids: number[] }[] = [
   { family: "blazers", ids: [2313, 2307, 2312] },
   { family: "trousers", ids: [2348, 2240] },
-  { family: "knitwear", ids: [2347, 2049, 2106, 2346, 2107, 62, 2047, 2174, 2114] },
-  { family: "outerwear", ids: [2390, 2311, 2295, 2254, 2395, 2032] },
-  { family: "leather", ids: [2066, 114, 2063] },
+  { family: "knitwear", ids: [2347, 2049, 2106, 2346, 2107] },
+  { family: "outerwear", ids: [2390, 2311, 2032] },
+  { family: "leather", ids: [2066, 2063] },
 ];
-export const TURNTABLE_IDS = [2237, 2235, 188, 2097];
-export const MORE_SHOES_IDS = [2232, 187, 2247, 2096];
-export const SPORT_IDS = [2425, 2410, 2422, 2401, 2406, 2414, 2434, 2398, 2408, 2423, 2433, 2424, 2159, 2242, 2412, 2430];
+export const TURNTABLE_IDS = [2237, 188, 2097];
+export const SPORT_IDS = [2425, 2401, 2422, 2410, 2423, 2398, 2406, 2414, 2242, 2434, 2424, 2412];
 
 /** Families that make up the Sport filter. */
 export const SPORT_FAMILIES: Family[] = ["tracksuits", "sneakers", "tees", "layers"];

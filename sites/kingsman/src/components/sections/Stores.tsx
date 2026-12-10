@@ -1,197 +1,182 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { motion } from "framer-motion";
-import { BRAND, STORES, routeUrl, type Lang, type Line as Edition, type Store } from "@/data/brand";
-import type { Dict } from "@/data/translations";
-import { reveal } from "@/lib/motion";
-import { seamSources, type Seam } from "@/lib/seam";
-import { clockLabel, hh, openState } from "@/lib/time";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { BRAND, STORES, routeUrl, type Line, type Store } from "@/data/brand";
+import { DUR, EASE } from "@/lib/motion";
+import { seamSources } from "@/lib/seam";
+import { clockLabel, hh, openState, type OpenState } from "@/lib/time";
 import { useLang } from "@/state/lang";
-import { Line } from "@/components/ui/Line";
+import { Mask } from "@/components/ui/Mask";
+import type { MapFocus } from "./StoreMap";
 
-// A minute clock shared by every store row (Tashkent time, never the visitor's).
-let now = Date.now();
-const clockListeners = new Set<() => void>();
-let clockTimer: ReturnType<typeof setInterval> | undefined;
-function subscribeClock(f: () => void) {
-  clockListeners.add(f);
-  if (!clockTimer) {
-    now = Date.now();
-    clockTimer = setInterval(() => {
-      now = Date.now();
-      clockListeners.forEach((l) => l());
-    }, 15_000);
-  }
-  return () => {
-    clockListeners.delete(f);
-    if (!clockListeners.size) {
-      clearInterval(clockTimer);
-      clockTimer = undefined;
-    }
-  };
-}
-const useNow = () => useSyncExternalStore(subscribeClock, () => now, () => 0);
+const StoreMap = dynamic(() => import("./StoreMap"), { ssr: false });
+const EDITION: Record<Line, string> = { classic: "Classic", sport: "Sport" };
 
-function openLabel(t: Dict, ts: number) {
-  const s = openState(BRAND.hours.open, BRAND.hours.close, ts);
-  if (s.kind === "open") return { open: true, text: t.stores.open(hh(BRAND.hours.close)) };
-  if (s.kind === "opens-today") return { open: false, text: t.stores.opensToday(hh(BRAND.hours.open)) };
-  return { open: false, text: t.stores.opensTomorrow(hh(BRAND.hours.open)) };
-}
-
-// Tashkent frame for the dot plots, in tenths of a kilometre.
-const LON0 = 69.195;
-const LAT0 = 41.375;
-const KX = 83.6 * 10; // km per degree of longitude at 41.3°N
-const KY = 111.2 * 10;
-const PW = Math.round((69.335 - LON0) * KX);
-const PH = Math.round((LAT0 - 41.28) * KY);
-const px = (s: Store) => ({ x: (s.lon - LON0) * KX, y: (LAT0 - s.lat) * KY });
-
-/** Stores: Classic and Sport side by side, split by the seam; live open state in Tashkent time. */
+/** Fourteen stores on a chalk map; the list and the pins are one selection. */
 export function Stores() {
   const { lang, t } = useLang();
   const ref = useRef<HTMLElement>(null);
-  const classicCol = useRef<HTMLDivElement>(null);
-  const ts = useNow();
+  const mapBox = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  const [ready, setReady] = useState<boolean | null>(null);
+  const [show, setShow] = useState({ classic: true, sport: true });
+  const [focus, setFocus] = useState<MapFocus>("tashkent");
+  const [selected, setSelected] = useState<string | null>(null);
+  const [hover, setHover] = useState<string | null>(null);
+  const [now, setNow] = useState<{ clock: string; state: OpenState } | null>(null);
 
+  useEffect(() => seamSources.add({ el: ref.current!, get: () => "classic" }), []);
+
+  // Mount the map only when the section is near the viewport.
   useEffect(() => {
-    const el = ref.current!;
-    const c = classicCol.current!;
-    let seam: Seam = { P: { x: 0, y: 0 }, N: { x: 1, y: 0 } };
-    const measure = () => {
-      const r = el.getBoundingClientRect();
-      const cr = c.getBoundingClientRect();
-      const wide = window.matchMedia("(min-width: 64rem)").matches;
-      seam = wide ? { P: { x: cr.right - r.left, y: 0 }, N: { x: 1, y: 0 } } : { P: { x: 0, y: cr.bottom - r.top }, N: { x: 0, y: 1 } };
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    ro.observe(c);
-    const unreg = seamSources.add({ el, get: () => seam });
-    return () => {
-      ro.disconnect();
-      unreg();
-    };
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setNear(true), io.disconnect()), { rootMargin: "900px 0px" });
+    io.observe(mapBox.current!);
+    return () => io.disconnect();
   }, []);
 
-  const state = ts ? openLabel(t, ts) : null;
-  const classic = STORES.filter((s) => s.line === "classic");
-  const sport = STORES.filter((s) => s.line === "sport");
+  // Tashkent time, never the visitor's.
+  useEffect(() => {
+    const read = () => setNow({ clock: clockLabel(), state: openState(BRAND.hours.open, BRAND.hours.close) });
+    read();
+    const id = setInterval(read, 30_000);
+    return () => clearInterval(id);
+  }, []);
+
+  const toggle = (l: Line) =>
+    setShow((s) => {
+      const next = { ...s, [l]: !s[l] };
+      return next.classic || next.sport ? next : s;
+    });
+
+  const pick = (s: Store) => {
+    setSelected(s.id);
+  };
+
+  const sel = STORES.find((s) => s.id === selected) ?? null;
+  const visible = STORES.filter((s) => show[s.line]);
+  const status = (st: OpenState) =>
+    st.kind === "open" ? t.stores.open(hh(BRAND.hours.close)) : st.kind === "opens-today" ? t.stores.opensToday(hh(BRAND.hours.open)) : t.stores.opensTomorrow(hh(BRAND.hours.open));
 
   return (
-    <section ref={ref} id="stores" tabIndex={-1} aria-labelledby="stores-title" className="stores relative">
-      <div ref={classicCol} data-theme="classic" className="stores-col stores-col-c surface">
-        <div className="stores-inner">
-          <p className="t-micro text-[var(--accent-ink)]">05 · {t.stores.now}</p>
-          <h2 id="stores-title" className="f-serif t-h1 optical-l mt-4">
-            <Line>{t.stores.title}</Line>
-          </h2>
-          <motion.p {...reveal} className="t-lead mt-6 max-w-[34ch]">
-            {t.stores.lede}
-          </motion.p>
-          <p className="t-small tnum mt-8 flex items-center gap-3" aria-live="off">
-            <span className={`stores-led ${state?.open ? "is-open" : ""}`} aria-hidden="true" />
-            <span className="tnum">{ts ? clockLabel(ts) : "--:--"}</span>
-            <span className="text-[var(--fg-2)]">{state?.text ?? " "}</span>
-          </p>
-
-          <Column edition="classic" lang={lang} t={t} title={`Classic · ${t.stores.classicTashkent}`} stores={classic.filter((s) => s.region === "tashkent")} plot />
-          <Column edition="classic" lang={lang} t={t} title={`Classic · ${t.stores.regions}`} stores={classic.filter((s) => s.region === "regions")} />
+    <section ref={ref} id="stores" data-section="stores" tabIndex={-1} data-theme="classic" className="stores surface" aria-labelledby="stores-title">
+      <div className="k-grid stores-head">
+        <h2 id="stores-title" className="stores-title f-didone">
+          <Mask>{t.stores.title}</Mask>
+        </h2>
+        <p className="stores-line t-lead">
+          {t.stores.line}
+          {now && (
+            <span className="stores-now t-small tnum" data-open={now.state.kind === "open" || undefined}>
+              {t.stores.now} {now.clock} · {status(now.state)}
+            </span>
+          )}
+        </p>
+        <div className="stores-toggles" role="group" aria-label={t.stores.map}>
+          {(["classic", "sport"] as const).map((l) => (
+            <button key={l} type="button" aria-pressed={show[l]} onClick={() => toggle(l)} className="stores-toggle" data-line={l}>
+              <span className="stores-dot" aria-hidden="true" />
+              {EDITION[l]}
+            </button>
+          ))}
         </div>
       </div>
 
-      <div data-theme="sport" className="stores-col stores-col-s surface">
-        <div className="stores-inner">
-          <p className="t-micro text-[var(--accent)]">{t.edition.sport}</p>
-          <p className="f-cond t-h1 optical-l-cond mt-4" aria-hidden="true">
-            Sport
-          </p>
-          <p className="t-lead mt-6 max-w-[30ch]">
-            <a href={`tel:${BRAND.phones.sport.tel}`} className="stitch-link tnum">
-              {BRAND.phones.sport.display}
-            </a>
-          </p>
-          <Column edition="sport" lang={lang} t={t} title={`Sport · ${t.stores.sportTashkent}`} stores={sport} plot />
+      <div className="stores-body k-grid">
+        <div ref={mapBox} className="stores-map" data-ready={ready || undefined} role="region" aria-label={t.stores.map}>
+          {near && (
+            <StoreMap
+              key={lang}
+              stores={STORES}
+              show={show}
+              selected={selected}
+              hover={hover}
+              focus={focus}
+              lang={lang}
+              gestures={t.stores.gestures}
+              pinLabel={(s) => t.stores.show(`${EDITION[s.line]} ${s.name[lang]}`)}
+              onSelect={(id) => setSelected(id)}
+              onHover={setHover}
+              onReady={setReady}
+            />
+          )}
+          {!ready && (
+            <p className="stores-fallback t-small" aria-hidden="true">
+              {t.stores.fallback}
+            </p>
+          )}
+          <AnimatePresence>
+            {sel && (
+              <motion.div
+                key={sel.id}
+                className="store-card"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 10, transition: { duration: DUR.micro } }}
+                transition={{ duration: DUR.ui * 0.8, ease: EASE.out }}
+                data-line={sel.line}
+              >
+                <p className="t-micro store-card-ed">{EDITION[sel.line]}</p>
+                <h3 className="f-didone t-h3">{sel.name[lang]}</h3>
+                {sel.area && <p className="t-small text-[var(--fg-2)]">{sel.area[lang]}</p>}
+                <p className="t-small tnum store-card-hours">
+                  {hh(BRAND.hours.open)}–{hh(BRAND.hours.close)}
+                  {now && <span> · {status(now.state)}</span>}
+                </p>
+                <div className="store-card-actions t-small">
+                  {sel.phone?.tel ? (
+                    <a href={`tel:${sel.phone.tel}`} className="stitch-link tnum">
+                      {sel.phone.display}
+                    </a>
+                  ) : sel.phone ? (
+                    <span className="tnum">{sel.phone.display}</span>
+                  ) : null}
+                  <a href={routeUrl(sel)} target="_blank" rel="noopener noreferrer" className="stitch-link">
+                    {t.stores.route} <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+                <button type="button" className="store-card-close" onClick={() => setSelected(null)} aria-label={t.nav.close}>
+                  <span aria-hidden="true" />
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        <div className="stores-list">
+          {(["tashkent", "regions"] as const).map((r) => {
+            const list = visible.filter((s) => s.region === r);
+            return (
+              <div key={r} className="stores-group">
+                <button type="button" className="stores-group-btn f-didone" aria-pressed={focus === r} onClick={() => setFocus(r)}>
+                  {r === "tashkent" ? t.stores.tashkent : t.stores.regions}
+                  <sup className="tnum">{list.length}</sup>
+                </button>
+                <ul>
+                  {list.map((s) => (
+                    <li key={s.id}>
+                      <button
+                        type="button"
+                        className="store-row"
+                        aria-current={selected === s.id || undefined}
+                        data-hover={hover === s.id || undefined}
+                        data-line={s.line}
+                        onClick={() => pick(s)}
+                        onPointerEnter={() => setHover(s.id)}
+                        onPointerLeave={() => setHover(null)}
+                      >
+                        <span className="store-row-name">{s.name[lang]}</span>
+                        <span className="store-row-ed t-micro">{EDITION[s.line]}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
-  );
-}
-
-function Column({ edition, lang, t, title, stores, plot }: { edition: Edition; lang: Lang; t: Dict; title: string; stores: Store[]; plot?: boolean }) {
-  const [hot, setHot] = useState<string | null>(null);
-  return (
-    <div className="mt-14 md:mt-20">
-      <div className="flex items-end justify-between gap-6">
-        <h3 className="t-micro text-[var(--fg-2)]">{title}</h3>
-        <span className="t-micro tnum text-[var(--fg-2)]">{String(stores.length).padStart(2, "0")}</span>
-      </div>
-      {plot && <Plot stores={stores} edition={edition} hot={hot} label={t.stores.plot} km={t.stores.km} lang={lang} />}
-      <ul className="mt-4">
-        {stores.map((s) => (
-          <li key={s.id} className="hair-t" onPointerEnter={() => setHot(s.id)} onPointerLeave={() => setHot(null)}>
-            <div className="stores-row grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 py-4">
-              <div className="min-w-0">
-                <p className={edition === "classic" ? "f-serif t-h3" : "f-cond text-[28px] leading-none md:text-[32px]"}>{s.name[lang]}</p>
-                {s.area && <p className="t-small mt-1 text-[var(--fg-2)]">{s.area[lang]}</p>}
-              </div>
-              <div className="t-small flex flex-col items-end gap-1 text-right">
-                <a href={routeUrl(s)} target="_blank" rel="noopener noreferrer" className="stitch-link" onFocus={() => setHot(s.id)} onBlur={() => setHot(null)}>
-                  {t.stores.route} <span aria-hidden="true">↗</span>
-                </a>
-                {s.phone &&
-                  (s.phone.tel ? (
-                    <a href={`tel:${s.phone.tel}`} className="tnum text-[var(--fg-2)] hover:text-[var(--fg)]">
-                      {s.phone.display}
-                    </a>
-                  ) : (
-                    <span className="tnum text-[var(--fg-2)]">{s.phone.display}</span>
-                  ))}
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function Plot({ stores, edition, hot, label, km, lang }: { stores: Store[]; edition: Edition; hot: string | null; label: string; km: string; lang: Lang }) {
-  const bar = 2 * 10; // 2 km
-  return (
-    <figure className="mt-6">
-      <svg viewBox={`0 0 ${PW} ${PH}`} className="stores-plot block w-full" role="img" aria-label={label}>
-        {/* faint 2 km graticule */}
-        {Array.from({ length: Math.floor(PW / bar) }, (_, i) => (
-          <line key={`v${i}`} x1={(i + 1) * bar} x2={(i + 1) * bar} y1={0} y2={PH} className="stores-grid" />
-        ))}
-        {Array.from({ length: Math.floor(PH / bar) }, (_, i) => (
-          <line key={`h${i}`} y1={(i + 1) * bar} y2={(i + 1) * bar} x1={0} x2={PW} className="stores-grid" />
-        ))}
-        {stores.map((s) => {
-          const p = px(s);
-          const on = hot === s.id;
-          return (
-            <g key={s.id} transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`} className={`stores-pin ${on ? "is-hot" : ""}`}>
-              <circle r={on ? 1.9 : 1.3} className={edition === "classic" ? "stores-dot-c" : "stores-dot-s"} />
-              <text x={3} y={1.2} className="stores-label">
-                {s.name[lang]}
-              </text>
-            </g>
-          );
-        })}
-        <g transform={`translate(2 ${PH - 4})`} className="stores-scale">
-          <line x1={0} x2={bar} y1={0} y2={0} />
-          <line x1={0} x2={0} y1={-1.5} y2={1.5} />
-          <line x1={bar} x2={bar} y1={-1.5} y2={1.5} />
-          <text x={bar + 3} y={1.4}>
-            {km}
-          </text>
-        </g>
-      </svg>
-    </figure>
   );
 }

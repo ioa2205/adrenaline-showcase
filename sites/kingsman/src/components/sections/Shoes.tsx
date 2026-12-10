@@ -1,256 +1,189 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { MORE_SHOES_IDS, TURNTABLE_IDS, product, type Product } from "@/data/catalog";
-import type { Lang } from "@/data/brand";
-import type { Dict } from "@/data/translations";
+import { AnimatePresence, motion } from "framer-motion";
+import { TURNTABLE_IDS, product, type Product } from "@/data/catalog";
 import { money, tie } from "@/lib/format";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
-import { DUR, EASE, reveal } from "@/lib/motion";
-import { anchors, prefersReducedMotion } from "@/lib/scroll";
+import { DUR, EASE, ScrollTrigger, clamp, damp, gsap, prefersReducedMotion } from "@/lib/motion";
 import { seamSources } from "@/lib/seam";
 import { useLang } from "@/state/lang";
-import { goTo, ui } from "@/state/ui";
+import { ui } from "@/state/ui";
 import { Photo } from "@/components/ui/Photo";
-import { Line } from "@/components/ui/Line";
 
 const SHOES = TURNTABLE_IDS.map(product);
-// The plate turns three-quarter → profile → top → sole. The shoots don't share one order,
-// so each pair maps its photos onto those angles (checked by eye against the photos).
+// The plate turns three-quarter → profile → top → sole. Each shoot orders its photos
+// differently, so every pair maps its photos onto those angles (checked by eye).
 const ANGLES = ["tq", "profile", "top", "sole"] as const;
 const ORDER: Record<number, { angles: number[]; detail?: number }> = {
   2237: { angles: [0, 2, 1, 3], detail: 4 },
-  2235: { angles: [0, 1, 2, 3] },
   188: { angles: [0, 2, 1, 3], detail: 4 },
   2097: { angles: [0, 2, 1, 3], detail: 4 },
 };
-const angleFrames = (p: Product) => (ORDER[p.id]?.angles ?? [0, 1, 2, 3]).map((i) => p.photos[i]).filter(Boolean);
+const framesOf = (p: Product) => (ORDER[p.id]?.angles ?? [0, 1, 2, 3]).map((i) => p.photos[i]).filter(Boolean);
 const detailOf = (p: Product) => {
   const i = ORDER[p.id]?.detail;
   return i != null ? p.photos[i] : undefined;
 };
+const TURN = 0.74; // share of each pair's scroll spent turning; the rest zooms into the detail
+const smooth = (x: number) => x * x * (3 - 2 * x);
 
 /**
- * The turntable: scroll turns each pair through its angles while a brass dial tracks the
- * rotation. Sticky stage, so phones keep native scrolling.
+ * The turntable. Scroll turns each pair through its angles (frames slide past like a plate
+ * turning), then an iris opens onto the stitching; the iris closes on the next pair.
  */
 export function Shoes() {
   const { lang, t } = useLang();
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const dot = useRef<SVGCircleElement>(null);
-  const [view, setView] = useState({ shoe: 0, frame: 0 });
+  const angle = useRef<HTMLSpanElement>(null);
+  const [shoe, setShoe] = useState(0);
 
   useEffect(() => {
     const el = section.current!;
+    const box = stage.current!;
     const reduced = prefersReducedMotion();
     const unreg = seamSources.add({ el, get: () => "classic" });
     const st = ScrollTrigger.create({ trigger: el, start: "top top", end: "bottom bottom" });
-    SHOES.forEach((_, i) => anchors.set(`shoes:${i}`, () => st.start + ((i + 0.02) / SHOES.length) * (st.end - st.start)));
+    const frames = SHOES.map((_, s) => Array.from(box.querySelectorAll<HTMLElement>(`[data-shoe="${s}"]`)));
+    const irises = SHOES.map((_, s) => box.querySelector<HTMLElement>(`[data-iris="${s}"]`));
+    const labels = ANGLES.map((a) => t.shoes.angles[a]);
 
-    let last = "";
     let p = 0;
-    const tick = () => {
-      p += (st.progress - p) * 0.2;
-      if (Math.abs(st.progress - p) < 1e-4) p = st.progress;
+    let lastShoe = 0;
+    let lastAngle = "";
+    const tick = (_t: number, ms: number) => {
+      p = reduced ? st.progress : damp(p, st.progress, 9, Math.min(ms, 48) / 1000);
       const n = SHOES.length;
       const x = Math.min(n - 1e-6, p * n);
-      const shoe = Math.floor(x);
-      const q = x - shoe; // 0..1 through this pair
-      const frames = angleFrames(SHOES[shoe]).length;
-      const f = Math.min(frames - 1, Math.floor(q * frames));
-      const key = `${shoe}:${f}`;
-      if (key !== last) {
-        last = key;
-        setView({ shoe, frame: f });
-      }
-      // Between frames the pair drifts a little, as if the plate were still turning.
-      const sub = q * frames - f;
-      if (stage.current && !reduced) {
-        stage.current.style.transform = `translate3d(${((sub - 0.5) * -14).toFixed(2)}px,0,0) rotate(${((sub - 0.5) * -2.4).toFixed(3)}deg)`;
+      const s = Math.floor(x);
+      const q = x - s;
+      const turn = clamp(q / TURN, 0, 1);
+      const fr = frames[s];
+      const fpos = turn * (fr.length - 1);
+
+      frames.forEach((list, si) =>
+        list.forEach((f, i) => {
+          if (si !== s) {
+            f.style.opacity = "0";
+            return;
+          }
+          // The next angle fades in over the current one (opaque photos, so no washed-out midpoint).
+          const d = i - fpos;
+          const base = Math.floor(fpos);
+          const o = reduced ? (Math.round(fpos) === i ? 1 : 0) : i === base ? 1 : i === base + 1 ? smooth(clamp((fpos - base - 0.4) / 0.2, 0, 1)) : 0;
+          f.style.opacity = o.toFixed(3);
+          if (!reduced) f.style.transform = `translate3d(${(d * 9).toFixed(2)}%,0,0) scale(${(1 - Math.abs(d) * 0.04).toFixed(4)})`;
+        }),
+      );
+
+      irises.forEach((iris, si) => {
+        if (!iris) return;
+        let r = 0;
+        if (!reduced) {
+          if (si === s) r = smooth(clamp((q - TURN - 0.04) / (1 - TURN - 0.06), 0, 1)) * (si === n - 1 ? 0.5 : 1);
+          else if (si === s - 1) r = 1 - smooth(clamp(q / 0.1, 0, 1));
+        }
+        iris.style.visibility = r > 0.001 ? "visible" : "hidden";
+        iris.style.clipPath = `circle(${(r * 72).toFixed(2)}% at 50% 50%)`;
+        const img = iris.firstElementChild as HTMLElement | null;
+        if (img) img.style.transform = `scale(${(1.3 - r * 0.3).toFixed(4)})`;
+      });
+
+      const a = labels[Math.min(ANGLES.length - 1, Math.round(fpos))];
+      if (a !== lastAngle && angle.current) {
+        lastAngle = a;
+        angle.current.textContent = a;
       }
       if (dot.current) {
-        const a = q * Math.PI * 2 + Math.PI / 2;
-        dot.current.setAttribute("cx", (100 + Math.cos(a) * 92).toFixed(2));
-        dot.current.setAttribute("cy", (24 + Math.sin(a) * 16).toFixed(2));
+        const th = turn * Math.PI * 1.5 + Math.PI / 2;
+        dot.current.setAttribute("cx", (100 + Math.cos(th) * 92).toFixed(2));
+        dot.current.setAttribute("cy", (20 + Math.sin(th) * 14).toFixed(2));
+      }
+      if (s !== lastShoe) {
+        lastShoe = s;
+        setShoe(s);
       }
     };
     gsap.ticker.add(tick);
     return () => {
       gsap.ticker.remove(tick);
       st.kill();
-      SHOES.forEach((_, i) => anchors.delete(`shoes:${i}`));
       unreg();
     };
-  }, []);
+  }, [t]);
 
-  const shoe = SHOES[view.shoe];
-  const angle = ANGLES[view.frame] ?? "tq";
+  const p = SHOES[shoe];
+  const sizes = p.sizes.filter((s) => s.stock > 0).map((s) => s.size);
 
   return (
-    <>
-      <section ref={section} id="shoes" tabIndex={-1} data-theme="classic" className="shoes surface relative" aria-labelledby="shoes-title">
-        <div className="shoes-pin k-grid">
-          <header className="shoes-head col-span-full hair-t flex items-end justify-between gap-6 pt-6 lg:col-span-3 lg:block">
-            <div>
-              <p className="t-micro text-[var(--accent-ink)]">03 · {t.shoes.angles[angle]}</p>
-              <h2 id="shoes-title" className="f-serif t-h2 optical-l mt-3">
-                {t.shoes.title}
-              </h2>
-              <p className="t-small mt-4 hidden max-w-[30ch] text-[var(--fg-2)] lg:block">{t.shoes.lede}</p>
-            </div>
-            <ol className="shoes-list t-small tnum lg:mt-12">
-              {SHOES.map((s, i) => (
-                <li key={s.id}>
-                  <a
-                    href="#shoes"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      goTo(`shoes:${i}`, "classic");
-                    }}
-                    aria-current={i === view.shoe ? "true" : undefined}
-                    className="shoes-list-item flex items-baseline gap-3 py-1.5"
-                  >
-                    <span className="t-micro">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="hidden lg:inline">{s.name[lang]}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </header>
+    <section ref={section} id="shoes" data-section="shoes" tabIndex={-1} data-theme="classic" className="shoes surface" aria-labelledby="shoes-title">
+      <div className="shoes-pin k-grid">
+        <header className="shoes-head">
+          <h2 id="shoes-title" className="shoes-title f-didone">
+            {t.shoes.title}
+          </h2>
+          <p className="t-small shoes-line">{t.shoes.line}</p>
+        </header>
 
-          <div className="shoes-stage-wrap col-span-full lg:col-span-6 lg:col-start-4">
-            <div ref={stage} className="shoes-stage relative" aria-hidden="true">
-              {SHOES.map((s, si) =>
-                angleFrames(s).map((ph, fi) => (
-                  <Photo
-                    key={ph.src}
-                    photo={ph}
-                    alt=""
-                    sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="shoes-frame absolute inset-0 h-full w-full object-contain"
-                    style={{ opacity: si === view.shoe && fi === view.frame ? 1 : 0, backgroundColor: "transparent" }}
-                  />
-                )),
-              )}
+        <div className="shoes-stage-wrap">
+          <div ref={stage} className="shoes-stage" aria-hidden="true">
+            <div className="shoes-frames">
+            {SHOES.map((s, si) =>
+              framesOf(s).map((ph, fi) => (
+                <span key={ph.src} data-shoe={si} className="shoes-frame" style={{ opacity: si === 0 && fi === 0 ? 1 : 0 }}>
+                  <Photo photo={ph} alt="" sizes="(min-width: 1024px) 44vw, 92vw" className="h-full w-full object-contain" style={{ backgroundColor: "transparent" }} />
+                </span>
+              )),
+            )}
             </div>
-            <div className="shoes-dial mx-auto" aria-hidden="true">
-              <svg viewBox="0 0 200 48" className="block w-full overflow-visible">
-                <ellipse cx="100" cy="24" rx="92" ry="16" className="shoes-ellipse" />
-                {ANGLES.map((_, i) => {
-                  const a = (i / 4) * Math.PI * 2 + Math.PI / 2;
-                  return <circle key={i} cx={100 + Math.cos(a) * 92} cy={24 + Math.sin(a) * 16} r="1.6" className="shoes-tick" />;
-                })}
-                <circle ref={dot} cx="100" cy="40" r="4" className="shoes-dot" />
-              </svg>
-            </div>
-            {/* Keyed: a centred label of new width is a new line of type, not the old one shifting. */}
-            <p key={`${view.shoe}-${view.frame}`} className="t-micro tnum mt-2 text-center text-[var(--fg-2)]">
-              {t.shoes.angles[angle]} · {String(view.frame + 1).padStart(2, "0")}/{String(angleFrames(shoe).length).padStart(2, "0")}
-            </p>
-          </div>
-
-          <div className="shoes-spec col-span-full grid grid-cols-[minmax(0,1fr)] lg:col-span-3 lg:col-start-10">
-            {/* All four specs share one grid cell: the column keeps the tallest one's height, so
-                changing shoe never moves the stage (CLS 0). Only the current one is live. */}
-            {SHOES.map((s, i) => {
-              const on = i === view.shoe;
-              return (
-                <motion.div
-                  key={s.id}
-                  className="[grid-area:1/1]"
-                  initial={false}
-                  animate={on ? { opacity: 1, y: 0 } : { opacity: 0, y: i < view.shoe ? -12 : 16 }}
-                  transition={{ duration: DUR.ui, ease: EASE.cloth, delay: on ? DUR.ui * 0.4 : 0 }}
-                  style={{ pointerEvents: on ? "auto" : "none" }}
-                  aria-hidden={on ? undefined : true}
-                  inert={!on}
-                >
-                  <ShoeSpec p={s} lang={lang} t={t} detail={detailOf(s)} />
-                </motion.div>
-              );
+            {SHOES.map((s, si) => {
+              const d = detailOf(s);
+              return d ? (
+                <div key={s.id} className="shoes-iris" data-iris={si}>
+                  <Photo photo={d} alt="" sizes="(min-width: 1024px) 44vw, 92vw" className="h-full w-full object-cover" />
+                </div>
+              ) : null;
             })}
           </div>
+          <div className="shoes-dial" aria-hidden="true">
+            <svg viewBox="0 0 200 40" className="block w-full overflow-visible">
+              <ellipse cx="100" cy="20" rx="92" ry="14" className="shoes-ellipse" />
+              {ANGLES.map((_, i) => {
+                const a = (i / 3) * Math.PI * 1.5 + Math.PI / 2;
+                return <circle key={i} cx={100 + Math.cos(a) * 92} cy={20 + Math.sin(a) * 14} r="1.6" className="shoes-tick" />;
+              })}
+              <circle ref={dot} cx="100" cy="34" r="4" className="shoes-dot" />
+            </svg>
+            <span ref={angle} className="t-micro shoes-angle">
+              {t.shoes.angles.tq}
+            </span>
+          </div>
         </div>
-      </section>
-      <MoreShoes />
-    </>
-  );
-}
 
-function ShoeSpec({ p, lang, t, detail }: { p: Product; lang: Lang; t: Dict; detail?: Product["photos"][number] }) {
-  return (
-    <div className="flex items-end justify-between gap-6 lg:block">
-      <div className="min-w-0">
-        <h3 className="f-serif t-h3 max-w-[18ch]">{tie(p.name[lang], 5)}</h3>
-        <p className="t-small mt-1 text-[var(--fg-2)]">{p.colour[lang]}</p>
-        <dl className="t-small mt-6 hidden gap-y-3 lg:grid">
-          {p.composition && (
-            <div className="hair-t grid grid-cols-[7rem_1fr] gap-3 pt-3">
-              <dt className="text-[var(--fg-2)]">{t.shoes.upper}</dt>
-              <dd>{tie(p.composition[lang])}</dd>
-            </div>
-          )}
-          {p.details.length > 0 && (
-            <div className="hair-t grid grid-cols-[7rem_1fr] gap-3 pt-3">
-              <dt className="text-[var(--fg-2)]">{t.shoes.build}</dt>
-              <dd>{tie(p.details.map((d) => d[lang]).join(", "))}</dd>
-            </div>
-          )}
-          <div className="hair-t grid grid-cols-[7rem_1fr] gap-3 pt-3">
-            <dt className="text-[var(--fg-2)]">{t.shoes.sizes}</dt>
-            <dd className="tnum">{p.sizes.filter((s) => s.stock > 0).map((s) => s.size).join(" · ")}</dd>
-          </div>
-        </dl>
-        {detail && (
-          <div className="mt-6 hidden w-28 lg:block">
-            <Photo photo={detail} alt={t.shoes.angles.detail} sizes="112px" className="aspect-square w-full object-cover" />
-          </div>
-        )}
-      </div>
-      <div className="shrink-0 text-right lg:mt-8 lg:text-left">
-        <p className="f-serif t-h3 tnum">{p.price != null ? money(p.price, lang) : t.product.priceTodo}</p>
-        <button type="button" onClick={() => ui.openSheet(p.id)} className="stitch-link t-micro mt-3">
-          {t.figure.choose} <span aria-hidden="true">→</span>
-        </button>
-      </div>
-    </div>
-  );
-}
-
-function MoreShoes() {
-  const { lang, t } = useLang();
-  const ref = useRef<HTMLElement>(null);
-  useEffect(() => seamSources.add({ el: ref.current!, get: () => "classic" }), []);
-  return (
-    <section ref={ref} data-theme="classic" className="surface pb-24 pt-16 md:pb-40 md:pt-24" aria-labelledby="more-shoes">
-      <div className="k-grid hair-t pt-6">
-        <h3 id="more-shoes" className="f-serif t-h3 col-span-full">
-          <Line>{t.shoes.more}</Line>
-        </h3>
-      </div>
-      <ul className="k-grid mt-10 gap-y-12">
-        {MORE_SHOES_IDS.map(product).map((p, i) => (
-          <motion.li key={p.id} {...reveal} transition={{ ...reveal.transition, delay: i * 0.06 }} className="col-span-2 md:col-span-4 lg:col-span-3">
-            <button type="button" onClick={() => ui.openSheet(p.id)} className="figure-card block w-full text-left" aria-label={t.product.open(p.name[lang])}>
-              <span className="relative block overflow-clip">
-                <Photo photo={p.photos[0]} alt={p.name[lang]} sizes="(min-width: 1024px) 25vw, 50vw" className="figure-img aspect-[1080/1237] w-full object-contain" />
-                {p.photos[1] && (
-                  <Photo photo={p.photos[1]} alt="" sizes="(min-width: 1024px) 25vw, 50vw" className="figure-img-2 absolute inset-0 h-full w-full object-contain" />
+        <div className="shoes-spec">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div key={p.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: DUR.micro * 1.5, ease: EASE.ui }}>
+              <p className="t-micro tnum shoes-num" aria-hidden="true">
+                {String(shoe + 1).padStart(2, "0")} / {String(SHOES.length).padStart(2, "0")}
+              </p>
+              <h3 className="f-didone t-h3 shoes-name">{tie(p.name[lang], 6)}</h3>
+              <p className="t-small text-[var(--fg-2)]">{p.colour[lang]}</p>
+              <p className="t-small tnum shoes-meta">
+                <span>{p.price != null ? money(p.price, lang) : t.product.priceTodo}</span>
+                {sizes.length > 0 && (
+                  <span>
+                    {t.shoes.sizes} {sizes[0]}–{sizes[sizes.length - 1]}
+                  </span>
                 )}
-              </span>
-              <span className="mt-3 flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-4">
-                <span className="t-small">
-                  {p.name[lang]}
-                  <span className="block text-[var(--fg-2)]">{p.colour[lang]}</span>
-                </span>
-                <span className="t-small tnum shrink-0">{p.price != null ? money(p.price, lang) : t.product.priceTodo}</span>
-              </span>
-            </button>
-          </motion.li>
-        ))}
-      </ul>
+              </p>
+              <button type="button" onClick={() => ui.openSheet(p.id)} className="stitch-link t-small shoes-cta" data-magnetic>
+                {t.shoes.choose} <span aria-hidden="true">→</span>
+              </button>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
     </section>
   );
 }

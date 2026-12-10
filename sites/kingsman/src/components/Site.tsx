@@ -1,12 +1,12 @@
 "use client";
 
+import { MotionConfig } from "framer-motion";
 import { Hero } from "@/components/hero/Hero";
 import { Nav } from "@/components/chrome/Nav";
 import { Runtime } from "@/components/chrome/Runtime";
+import { Cursor } from "@/components/chrome/Cursor";
 import { Announcer, EditionWipe, FlyLayer } from "@/components/chrome/Overlays";
-import { Level } from "@/components/sections/Level";
-import { ClassicIndex } from "@/components/sections/ClassicIndex";
-import { Figure } from "@/components/sections/Figure";
+import { Classic } from "@/components/sections/Classic";
 import { Rail } from "@/components/sections/Rail";
 import { Shoes } from "@/components/sections/Shoes";
 import { Cut } from "@/components/sections/Cut";
@@ -22,7 +22,10 @@ import { useUI } from "@/state/ui";
 export function Site({ lang }: { lang: Lang }) {
   return (
     <LangProvider initial={lang}>
-      <Page />
+      {/* prefers-reduced-motion: Framer skips transforms; GSAP scenes check it themselves */}
+      <MotionConfig reducedMotion="user">
+        <Page />
+      </MotionConfig>
     </LangProvider>
   );
 }
@@ -41,9 +44,7 @@ function Page() {
       <div inert={covered || undefined}>
         <main id="main" tabIndex={-1}>
           <Hero />
-          <Level />
-          <ClassicIndex />
-          <Figure />
+          <Classic />
           <Rail />
           <Shoes />
           <Cut />
@@ -57,6 +58,7 @@ function Page() {
       <EditionWipe />
       <FlyLayer />
       <Announcer />
+      <Cursor />
     </>
   );
 }

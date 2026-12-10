@@ -457,7 +457,7 @@ function Checkout({ lang, t, b, onDone }: { lang: Lang; t: Dict; b: B; onDone: (
                       className="store-radio"
                     />
                     <span className="t-body min-w-0 flex-1">{o.label}</span>
-                    <span className="t-small text-[var(--fg-2)]">{o.store.region === "regions" ? t.stores.regions : t.stores.classicTashkent}</span>
+                    <span className="t-small text-[var(--fg-2)]">{o.store.region === "regions" ? t.stores.regions : t.stores.tashkent}</span>
                   </label>
                 ))}
               </div>
