@@ -715,6 +715,8 @@ html.lenis body {
   font-size: clamp(76px, 22.5vw, 178px);
   line-height: 0.84;
   margin-left: auto;
+  /* one LTR word, so it renders the same; its inline start becomes the fixed right edge, so the web font landing moves nothing (CLS 0) */
+  direction: rtl;
 }
 .hero-frame {
   grid-row: 2;
@@ -794,6 +796,11 @@ html.lenis body {
   }
 }
 @media (min-width: 64rem) {
+  /* one line on desktop: a ch-based wrap would change when the web font lands */
+  .hero-link-line {
+    max-width: none;
+    white-space: nowrap;
+  }
   .hero-grid {
     row-gap: 20px;
     padding-top: calc(var(--nav-h) + 4px);

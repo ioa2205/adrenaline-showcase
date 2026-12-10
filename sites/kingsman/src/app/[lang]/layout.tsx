@@ -13,7 +13,8 @@ const firaXc = Fira_Sans_Extra_Condensed({
   style: "italic",
   subsets: ["latin", "cyrillic"],
   variable: "--font-fira-xc",
-  display: "swap",
+  // block, not swap: the hero word is right-aligned, so a wider fallback would jump on swap (CLS). Tiny and preloaded.
+  display: "block",
 });
 const fira = Fira_Sans({ weight: ["400", "500"], subsets: ["latin", "cyrillic"], variable: "--font-fira", display: "swap" });
 
