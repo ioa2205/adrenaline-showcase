@@ -11,7 +11,6 @@ import {
   Minus,
   Plus,
   Send,
-  ShoppingBag,
   Sparkles,
   Trash2,
   X,
@@ -37,16 +36,16 @@ import { useIsClient } from "@/lib/useIsClient";
 
 function CartItemThumb({ item, alt }: { item: CartItem; alt: string }) {
   return (
-    <div className="relative h-20 w-16 shrink-0 overflow-hidden bg-[#F4ECE6]">
+    <div className="relative h-24 w-[72px] shrink-0 overflow-hidden bg-cream">
       <Image
-        src={item.image || "/images/d-cake.png"}
+        src={item.image || "/images/d-cake.webp"}
         alt={alt}
         fill
         sizes="64px"
         className="object-cover"
       />
       {item.kind === "custom-cake" && (
-        <span className="absolute right-1 bottom-1 bg-[#231412]/88 px-1.5 py-0.5 font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-[#F6E5E8]">
+        <span className="absolute right-1 bottom-1 bg-cocoa/88 px-1.5 py-0.5 text-[10px] text-blush">
           3D
         </span>
       )}
@@ -272,7 +271,7 @@ export function CartDrawer() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={closeCart}
-          className="fixed inset-0 z-[75] flex justify-end bg-[#231412]/62 backdrop-blur-sm"
+          className="fixed inset-0 z-[75] flex justify-end bg-cocoa/60 backdrop-blur-[3px]"
         >
           <motion.aside
             role="dialog"
@@ -281,23 +280,20 @@ export function CartDrawer() {
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
             data-lenis-prevent
-            className="flex h-full w-full max-w-lg flex-col bg-[#FBF7F4] text-[#211514] shadow-2xl"
+            className="flex h-full w-full max-w-[540px] flex-col bg-porcelain text-ink"
           >
             {/* Header */}
-            <div className="flex shrink-0 items-center justify-between px-5 py-4 shadow-[0_1px_0_rgba(110,24,43,0.1)] sm:px-7">
-              <div className="flex items-center gap-2.5">
-                <ShoppingBag className="h-4 w-4 text-[#6E182B]" />
-                <h2
-                  id="cart-drawer-title"
-                  className="font-display text-2xl font-medium text-[#231412]"
-                >
-                  {t.cart.title}
-                </h2>
-              </div>
-              <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center justify-between px-5 py-5 shadow-[0_1px_0_rgba(92,11,34,0.1)] sm:px-8">
+              <h2
+                id="cart-drawer-title"
+                className="f-semi text-[32px] leading-none font-[380] text-claret"
+              >
+                {t.cart.title}
+              </h2>
+              <div className="flex items-center gap-4">
                 {items.length > 0 && (
                   <button
                     type="button"
@@ -305,7 +301,7 @@ export function CartDrawer() {
                       clearCart();
                       setErrorText(null);
                     }}
-                    className="font-mono text-[10px] uppercase tracking-wider text-[#6E182B] underline underline-offset-4 transition-opacity hover:opacity-75"
+                    className="link-under text-[14px] text-claret"
                   >
                     {t.cart.clearCartBtn}
                   </button>
@@ -314,7 +310,7 @@ export function CartDrawer() {
                   type="button"
                   onClick={closeCart}
                   aria-label={t.nav.close}
-                  className="flex h-9 w-9 items-center justify-center bg-[#F4ECE6] text-[#211514] transition-colors hover:bg-[#6E182B] hover:text-[#FBF7F4]"
+                  className="-mr-2 flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors duration-300 hover:bg-claret hover:text-porcelain"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -322,32 +318,29 @@ export function CartDrawer() {
             </div>
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto px-5 pt-5 pb-8 sm:px-7">
+            <div className="flex-1 overflow-y-auto overscroll-contain px-5 pt-6 pb-8 sm:px-8">
               {items.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center py-16 text-center">
-                  <div className="mb-4 flex h-14 w-14 items-center justify-center bg-[#F6E5E8]">
-                    <ShoppingBag className="h-6 w-6 text-[#6E182B]" />
-                  </div>
-                  <p className="font-display text-2xl font-medium text-[#231412]">
+                  <p className="f-semi text-[40px] leading-[1] font-[360] text-claret">
                     {t.cart.emptyTitle}
                   </p>
-                  <p className="mt-2 max-w-xs text-sm text-[#6F5A57]">
+                  <p className="mt-4 max-w-xs text-[15px] leading-[1.55] text-muted">
                     {t.cart.emptySubtitle}
                   </p>
                   <button
                     type="button"
                     onClick={() => {
                       closeCart();
-                      scrollToHash("#menu");
+                      scrollToHash("#vitrine");
                     }}
-                    className="mt-6 bg-[#6E182B] px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#FBF7F4] transition-colors hover:bg-[#541120]"
+                    className="mt-8 h-12 bg-claret px-6 text-[15px] font-medium text-porcelain transition-colors duration-300 hover:bg-cocoa"
                   >
                     {t.cart.exploreCta}
                   </button>
                 </div>
               ) : (
                 <div className="space-y-6">
-                  <ul className="divide-y divide-[#6E182B]/10">
+                  <ul className="divide-y divide-claret/[0.08]">
                     {items.map((item) => {
                       const display = resolveCartItemDisplay(item, lang);
                       const addonsOnly = item.customMeta?.addonsTotal ?? 0;
@@ -364,21 +357,21 @@ export function CartDrawer() {
                           <div className="min-w-0 flex-1">
                             <div className="flex items-start justify-between gap-2">
                               <div className="min-w-0">
-                                <h3 className="truncate font-display text-lg font-medium text-[#231412]">
+                                <h3 className="f-semi truncate text-[22px] leading-[1.15] font-[400] text-ink">
                                   {display.name}
                                 </h3>
                                 {display.variantLabel && (
-                                  <p className="truncate font-mono text-[10px] text-[#6F5A57]">
+                                  <p className="truncate text-[13px] text-muted">
                                     {display.variantLabel}
                                   </p>
                                 )}
                                 {display.touchesLabel && (
-                                  <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-[#6F5A57]">
+                                  <p className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted">
                                     {display.touchesLabel}
                                   </p>
                                 )}
                                 {item.inscription && (
-                                  <p className="mt-0.5 truncate text-[11px] italic text-[#6E182B]">
+                                  <p className="mt-0.5 truncate text-[13px] italic text-claret">
                                     “{item.inscription}”
                                   </p>
                                 )}
@@ -387,40 +380,40 @@ export function CartDrawer() {
                                 type="button"
                                 onClick={() => removeItem(item.lineId)}
                                 aria-label={t.cart.removeItemAria}
-                                className="shrink-0 p-1 text-[#6E182B] transition-opacity hover:opacity-70"
+                                className="shrink-0 p-1 text-claret transition-opacity hover:opacity-70"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
                             </div>
 
                             <div className="mt-2.5 flex items-center justify-between gap-2">
-                              <div className="inline-flex items-center gap-1.5 bg-[#F4ECE6] p-1">
+                              <div className="inline-flex items-center gap-1.5 bg-cream p-1">
                                 <button
                                   type="button"
                                   onClick={() => updateQuantity(item.lineId, -1)}
                                   aria-label={t.cart.decreaseQty}
-                                  className="flex h-6 w-6 items-center justify-center bg-[#FBF7F4] text-[#211514] transition-colors hover:bg-[#6E182B] hover:text-[#FBF7F4]"
+                                  className="flex h-7 w-7 items-center justify-center bg-porcelain text-ink transition-colors hover:bg-claret hover:text-porcelain"
                                 >
                                   <Minus className="h-3 w-3" />
                                 </button>
-                                <span className="min-w-[20px] text-center font-mono text-xs font-semibold tabular-nums">
+                                <span className="min-w-[22px] text-center text-[14px] tabular">
                                   {item.quantity}
                                 </span>
                                 <button
                                   type="button"
                                   onClick={() => updateQuantity(item.lineId, 1)}
                                   aria-label={t.cart.increaseQty}
-                                  className="flex h-6 w-6 items-center justify-center bg-[#FBF7F4] text-[#211514] transition-colors hover:bg-[#6E182B] hover:text-[#FBF7F4]"
+                                  className="flex h-7 w-7 items-center justify-center bg-porcelain text-ink transition-colors hover:bg-claret hover:text-porcelain"
                                 >
                                   <Plus className="h-3 w-3" />
                                 </button>
                               </div>
                               <div className="text-right">
-                                <span className="block font-mono text-xs font-semibold tabular-nums whitespace-nowrap text-[#6E182B]">
+                                <span className="block text-[15px] whitespace-nowrap tabular text-claret">
                                   {linePrice}
                                 </span>
                                 {item.unitPrice === null && addonsOnly > 0 && (
-                                  <span className="block font-mono text-[10px] tabular-nums text-[#6F5A57]">
+                                  <span className="block text-[13px] tabular text-muted">
                                     + {formatPrice(addonsOnly * item.quantity, lang)}
                                   </span>
                                 )}
@@ -433,12 +426,12 @@ export function CartDrawer() {
                   </ul>
 
                   {/* Fulfillment & Checkout Form */}
-                  <div className="space-y-4 pt-2 text-sm">
+                  <div className="space-y-5 pt-2 text-[15px]">
                     <div>
-                      <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#6F5A57]">
+                      <p className="mb-2 text-[13px] text-muted">
                         {t.cart.fulfillmentLabel}
                       </p>
-                      <div className="grid grid-cols-2 gap-1.5 bg-[#F4ECE6] p-1">
+                      <div className="grid grid-cols-2 gap-1.5 bg-cream p-1">
                         <button
                           type="button"
                           aria-pressed={fulfillment === "delivery"}
@@ -446,10 +439,10 @@ export function CartDrawer() {
                             setFulfillment("delivery");
                             setErrorText(null);
                           }}
-                          className={`px-3 py-2 font-mono text-xs uppercase transition-colors ${
+                          className={`px-3 py-2 text-[13px] transition-colors ${
                             fulfillment === "delivery"
-                              ? "bg-[#6E182B] font-medium text-[#FBF7F4]"
-                              : "text-[#6F5A57] hover:text-[#211514]"
+                              ? "bg-claret font-medium text-porcelain"
+                              : "text-muted hover:text-ink"
                           }`}
                         >
                           {t.cart.deliveryOption}
@@ -461,10 +454,10 @@ export function CartDrawer() {
                             setFulfillment("pickup");
                             setErrorText(null);
                           }}
-                          className={`px-3 py-2 font-mono text-xs uppercase transition-colors ${
+                          className={`px-3 py-2 text-[13px] transition-colors ${
                             fulfillment === "pickup"
-                              ? "bg-[#6E182B] font-medium text-[#FBF7F4]"
-                              : "text-[#6F5A57] hover:text-[#211514]"
+                              ? "bg-claret font-medium text-porcelain"
+                              : "text-muted hover:text-ink"
                           }`}
                         >
                           {t.cart.pickupOption}
@@ -476,7 +469,7 @@ export function CartDrawer() {
                       <div>
                         <label
                           htmlFor="cart-pickup-branch"
-                          className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-[#6F5A57]"
+                          className="mb-1.5 block text-[13px] text-muted"
                         >
                           {t.cart.pickupBranchLabel}
                         </label>
@@ -487,7 +480,7 @@ export function CartDrawer() {
                             setPickupBranchId(e.target.value);
                             setErrorText(null);
                           }}
-                          className="w-full bg-[#F4ECE6] px-3.5 py-2.5 text-sm text-[#211514] focus:bg-[#F6E5E8] focus:outline-none"
+                          className="w-full bg-cream px-3.5 py-2.5 text-[15px] text-ink focus:bg-blush focus:outline-none"
                         >
                           {BRANCHES.map((branch) => (
                             <option key={branch.id} value={branch.id}>
@@ -502,7 +495,7 @@ export function CartDrawer() {
                       <div>
                         <label
                           htmlFor="cart-address"
-                          className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-[#6F5A57]"
+                          className="mb-1.5 block text-[13px] text-muted"
                         >
                           {t.cart.addressLabel} *
                         </label>
@@ -515,7 +508,7 @@ export function CartDrawer() {
                             setErrorText(null);
                           }}
                           placeholder={t.cart.addressPlaceholder}
-                          className="w-full bg-[#F4ECE6] px-3.5 py-2.5 text-sm text-[#211514] placeholder:text-[#6F5A57]/60 focus:bg-white focus:outline-none"
+                          className="w-full bg-cream px-3.5 py-2.5 text-[15px] text-ink placeholder:text-muted/60 focus:bg-porcelain focus:outline-none"
                         />
                       </div>
                     )}
@@ -524,7 +517,7 @@ export function CartDrawer() {
                       <div>
                         <label
                           htmlFor="cart-recipient"
-                          className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-[#6F5A57]"
+                          className="mb-1.5 block text-[13px] text-muted"
                         >
                           {t.cart.recipientLabel}
                         </label>
@@ -534,13 +527,13 @@ export function CartDrawer() {
                           value={recipient}
                           onChange={(e) => setRecipient(e.target.value)}
                           placeholder={t.cart.recipientPlaceholder}
-                          className="w-full bg-[#F4ECE6] px-3.5 py-2.5 text-sm text-[#211514] placeholder:text-[#6F5A57]/60 focus:bg-white focus:outline-none"
+                          className="w-full bg-cream px-3.5 py-2.5 text-[15px] text-ink placeholder:text-muted/60 focus:bg-porcelain focus:outline-none"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="cart-phone"
-                          className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-[#6F5A57]"
+                          className="mb-1.5 block text-[13px] text-muted"
                         >
                           {t.cart.phoneLabel} *
                         </label>
@@ -553,13 +546,13 @@ export function CartDrawer() {
                             setErrorText(null);
                           }}
                           placeholder={t.cart.phonePlaceholder}
-                          className="w-full bg-[#F4ECE6] px-3.5 py-2.5 text-sm text-[#211514] placeholder:text-[#6F5A57]/60 focus:bg-white focus:outline-none"
+                          className="w-full bg-cream px-3.5 py-2.5 text-[15px] text-ink placeholder:text-muted/60 focus:bg-porcelain focus:outline-none"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#6F5A57]">
+                      <p className="mb-2 text-[13px] text-muted">
                         {t.cart.dateAndSlotLabel}
                       </p>
                       <div className="flex flex-wrap gap-1.5">
@@ -572,10 +565,10 @@ export function CartDrawer() {
                               setDateOverride(d);
                               setErrorText(null);
                             }}
-                            className={`px-3 py-1.5 font-mono text-[11px] uppercase transition-colors ${
+                            className={`px-3 py-1.5 text-[13px] transition-colors ${
                               dateChoice === d
-                                ? "bg-[#231412] font-medium text-[#FBF7F4]"
-                                : "bg-[#F4ECE6] text-[#211514] hover:bg-[#F6E5E8]"
+                                ? "bg-cocoa font-medium text-porcelain"
+                                : "bg-cream text-ink hover:bg-blush"
                             }`}
                           >
                             {d === "today"
@@ -596,12 +589,12 @@ export function CartDrawer() {
                             setCustomDate(e.target.value);
                             setErrorText(null);
                           }}
-                          className="mt-2 w-full bg-[#F4ECE6] px-3.5 py-2 text-xs text-[#211514] focus:bg-white focus:outline-none"
+                          className="mt-2 w-full bg-cream px-3.5 py-2 text-[13px] text-ink focus:bg-porcelain focus:outline-none"
                         />
                       )}
 
                       {dateChoice === "today" && !todayHasSlots && (
-                        <p className="mt-2 flex items-center gap-1.5 bg-[#F6E5E8] px-3 py-2 font-mono text-[10px] text-[#6E182B]">
+                        <p className="mt-2 flex items-center gap-1.5 bg-blush px-3 py-2 text-[13px] text-claret">
                           <Clock className="h-3.5 w-3.5 shrink-0" />
                           <span>{t.cart.todayClosedBanner}</span>
                         </p>
@@ -620,21 +613,21 @@ export function CartDrawer() {
                                 setSelectedSlotId(slot.id);
                                 setErrorText(null);
                               }}
-                              className={`flex flex-col items-center justify-center px-2.5 py-2 font-mono text-[11px] transition-colors ${
+                              className={`flex flex-col items-center justify-center px-2.5 py-2 text-[13px] transition-colors ${
                                 !available
-                                  ? "cursor-not-allowed bg-[#F4ECE6]/55 text-[#6F5A57]/45 line-through"
+                                  ? "cursor-not-allowed bg-cream/55 text-muted/45 line-through"
                                   : isSelected
-                                    ? "bg-[#6E182B] font-medium text-[#FBF7F4]"
-                                    : "bg-[#F4ECE6] text-[#211514] hover:bg-[#F6E5E8]"
+                                    ? "bg-claret font-medium text-porcelain"
+                                    : "bg-cream text-ink hover:bg-blush"
                               }`}
                             >
                               <span>{displayLabel}</span>
                               {slot.pickupOnly && available && (
                                 <span
-                                  className={`text-[8px] uppercase tracking-wider ${
+                                  className={`text-[11px] ${
                                     isSelected
-                                      ? "text-[#F6E5E8]"
-                                      : "text-[#6E182B]"
+                                      ? "text-blush"
+                                      : "text-claret"
                                   }`}
                                 >
                                   {t.cart.pickupOnlyTag}
@@ -646,7 +639,7 @@ export function CartDrawer() {
                       </div>
 
                       {!activeSlotState && (
-                        <p className="mt-2 font-mono text-[10px] text-[#6E182B]">
+                        <p className="mt-2 text-[13px] text-claret">
                           {t.cart.noSlotsWarning}
                         </p>
                       )}
@@ -655,7 +648,7 @@ export function CartDrawer() {
                     <div>
                       <label
                         htmlFor="cart-card-note"
-                        className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-[#6F5A57]"
+                        className="mb-1.5 block text-[13px] text-muted"
                       >
                         {t.cart.cardNoteLabel}
                       </label>
@@ -666,12 +659,12 @@ export function CartDrawer() {
                         value={cardNote}
                         onChange={(e) => setCardNote(e.target.value)}
                         placeholder={t.cart.cardNotePlaceholder}
-                        className="w-full bg-[#F4ECE6] px-3.5 py-2.5 text-sm text-[#211514] placeholder:text-[#6F5A57]/60 focus:bg-white focus:outline-none"
+                        className="w-full bg-cream px-3.5 py-2.5 text-[15px] text-ink placeholder:text-muted/60 focus:bg-porcelain focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#6F5A57]">
+                      <p className="mb-2 text-[13px] text-muted">
                         {t.cart.paymentLabel}
                       </p>
                       <div className="flex flex-wrap gap-1.5">
@@ -681,18 +674,18 @@ export function CartDrawer() {
                             type="button"
                             aria-pressed={paymentIdx === idx}
                             onClick={() => setPaymentIdx(idx)}
-                            className={`px-3 py-1.5 font-mono text-[11px] transition-colors ${
+                            className={`px-3 py-1.5 text-[13px] transition-colors ${
                               paymentIdx === idx
-                                ? "bg-[#231412] font-medium text-[#FBF7F4]"
-                                : "bg-[#F4ECE6] text-[#211514] hover:bg-[#F6E5E8]"
+                                ? "bg-cocoa font-medium text-porcelain"
+                                : "bg-cream text-ink hover:bg-blush"
                             }`}
                           >
                             {pay}
                           </button>
                         ))}
                       </div>
-                      <p className="mt-1.5 flex items-center gap-1.5 font-mono text-[10px] text-[#6F5A57]">
-                        <Sparkles className="h-3 w-3 shrink-0 text-[#E87EA1]" />
+                      <p className="mt-1.5 flex items-center gap-1.5 text-[13px] text-muted">
+                        <Sparkles className="h-3 w-3 shrink-0 text-rose" />
                         <span>{t.cart.paymentReadyHint}</span>
                       </p>
                     </div>
@@ -703,31 +696,31 @@ export function CartDrawer() {
 
             {/* Sticky Footer */}
             {items.length > 0 && (
-              <div className="shrink-0 bg-[#F4ECE6] px-5 py-4 shadow-[0_-1px_0_rgba(110,24,43,0.1)] sm:px-7">
+              <div className="shrink-0 bg-cream px-5 py-5 sm:px-8">
                 {errorText && (
                   <p
                     role="alert"
-                    className="mb-3 bg-[#6E182B]/12 px-3 py-2 text-xs font-medium text-[#6E182B]"
+                    className="mb-3 bg-claret/12 px-3 py-2 text-[13px] font-medium text-claret"
                   >
                     {errorText}
                   </p>
                 )}
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#6F5A57]">
+                  <span className="text-[14px] text-muted">
                     {t.cart.subtotalLabel}
                   </span>
-                  <span className="font-display text-2xl font-medium tabular-nums whitespace-nowrap text-[#231412]">
+                  <span className="f-semi text-[30px] font-[400] whitespace-nowrap tabular text-ink">
                     {subtotal > 0
                       ? formatPrice(subtotal, lang)
                       : formatPrice(null, lang)}
                   </span>
                 </div>
                 {hasUnpricedItems && subtotal > 0 && (
-                  <p className="mt-0.5 font-mono text-[10px] text-[#6E182B]">
+                  <p className="mt-0.5 text-[13px] text-claret">
                     {t.cart.includesOnRequestNote}
                   </p>
                 )}
-                <p className="mt-1 text-[11px] text-[#6F5A57]">
+                <p className="mt-1 text-[13px] text-muted">
                   {fulfillment === "pickup"
                     ? `${t.cart.pickupNotePrefix}: ${chosenBranch[lang].name} (${chosenBranch.hours})`
                     : t.cart.deliveryNote}
@@ -737,7 +730,7 @@ export function CartDrawer() {
                   <button
                     type="button"
                     onClick={handleTelegramOrder}
-                    className="flex flex-1 items-center justify-center gap-2 bg-[#6E182B] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#FBF7F4] transition-colors hover:bg-[#541120]"
+                    className="flex h-12 flex-1 items-center justify-center gap-2 bg-claret px-5 text-[15px] font-medium text-porcelain transition-colors duration-300 hover:bg-cocoa"
                   >
                     <Send className="h-3.5 w-3.5 shrink-0" />
                     <span>{t.cart.sendTelegramBtn}</span>
@@ -745,11 +738,11 @@ export function CartDrawer() {
                   <button
                     type="button"
                     onClick={handleCopyOrder}
-                    className="inline-flex items-center justify-center gap-1.5 bg-[#FBF7F4] px-4 py-3 font-mono text-xs uppercase text-[#211514] transition-colors hover:bg-[#F6E5E8]"
+                    className="inline-flex h-12 items-center justify-center gap-1.5 bg-porcelain px-5 text-[14px] text-ink transition-colors duration-300 hover:bg-blush"
                   >
                     {copied ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#2C7A4B]" />
+                        <Check className="h-3.5 w-3.5 text-[#3E8E5A]" />
                         <span>{t.cart.copiedConfirm}</span>
                       </>
                     ) : (

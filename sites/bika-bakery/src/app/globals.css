@@ -1,110 +1,203 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-golos), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-display-src), "Times New Roman", serif;
+  --font-sans: var(--font-text-src), ui-sans-serif, system-ui, sans-serif;
 
-  --color-porcelain: #FBF7F4;
-  --color-cream: #F4ECE6;
-  --color-blush: #F6E5E8;
-  --color-blush-deep: #EED5DB;
-  --color-rose: #E87EA1;
-  --color-claret: #6E182B;
-  --color-claret-deep: #541120;
-  --color-cocoa: #231412;
-  --color-cocoa-soft: #301C19;
-  --color-ink: #211514;
-  --color-muted: #6F5A57;
+  --color-pink: #f3c5cf;
+  --color-rose: #e7a0b3;
+  --color-claret: #5c0b22;
+  --color-claret-deep: #44061a;
+  --color-cocoa: #24120e;
+  --color-cocoa-soft: #3a1d16;
+  --color-porcelain: #faf2ec;
+  --color-cream: #f2e6dd;
+  --color-ink: #1f1310;
+  --color-muted: #75605a;
+  --color-cinnamon: #b4683c;
+  --color-crema: #e9cfb0;
+  --color-blush: #f7e1e5;
+
+  --ease-pour: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
-    background-color: #FBF7F4;
-    color: #211514;
+    background-color: #24120e;
+    color: #1f1310;
     max-width: 100%;
     overflow-x: clip;
-    scrollbar-gutter: stable;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
-    background-color: #FBF7F4;
-    color: #211514;
+    background-color: #faf2ec;
+    color: #1f1310;
     font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
     max-width: 100%;
     overflow-x: clip;
   }
 
   ::selection {
-    background-color: #6E182B;
-    color: #FBF7F4;
+    background-color: #5c0b22;
+    color: #faf2ec;
   }
 
-  button:focus-visible,
-  a:focus-visible,
-  input:focus-visible,
-  select:focus-visible,
-  textarea:focus-visible {
-    outline: 2px solid #E87EA1;
-    outline-offset: 2px;
+  :focus-visible {
+    outline: 2px solid #5c0b22;
+    outline-offset: 3px;
   }
+
+  [data-tone="dark"] :focus-visible {
+    outline-color: #f3c5cf;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+/* Display type: Noto Serif Display with its width axis. */
+.f-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.f-condensed {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 62.5;
+  font-stretch: 62.5%;
+}
+
+.f-semi {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 80;
+  font-stretch: 80%;
+}
+
+.tabular {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.page-x {
+  padding-left: clamp(20px, 4vw, 64px);
+  padding-right: clamp(20px, 4vw, 64px);
+}
+
+.hairline {
+  height: 1px;
+  background: currentColor;
+  opacity: 0.16;
+}
+
+/* Underline that draws in on hover, used for text links. */
+.link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.45s var(--ease-out-expo);
+}
+.link-draw:hover,
+.link-draw:focus-visible {
+  background-size: 100% 1px;
+}
+
+.link-under {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.45s var(--ease-out-expo);
+}
+.link-under:hover {
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+}
+
+/* Intro: hidden only while JS runs the entrance. A CSS fallback reveals it if JS stalls. */
+.js [data-intro] {
+  opacity: 0;
+  animation: intro-fallback 0.6s ease 3.2s forwards;
+}
+.js.rm [data-intro] {
+  opacity: 1;
+  animation: none;
+}
+@keyframes intro-fallback {
+  to {
+    opacity: 1;
+  }
+}
+
+.js .nav-in {
+  animation: nav-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both;
+}
+.js.rm .nav-in {
+  animation: none;
+}
+@keyframes nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* Grain: a very light paper texture over light sections. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .15  0 0 0 0 .12  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
 html.lenis,
 html.lenis body {
   height: auto;
 }
-
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
-
 .lenis.lenis-smooth [data-lenis-prevent] {
   overscroll-behavior: contain;
 }
-
 .lenis.lenis-stopped {
   overflow: clip;
 }
 
-@layer components {
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
 
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .tabular-nums {
-    font-variant-numeric: lining-nums tabular-nums;
-    font-feature-settings: "lnum" 1, "tnum" 1;
-  }
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
   }
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: #FBF7F4;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(110, 24, 43, 0.25);
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(110, 24, 43, 0.45);
 }

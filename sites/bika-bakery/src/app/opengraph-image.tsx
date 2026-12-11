@@ -1,150 +1,129 @@
 import { ImageResponse } from "next/og";
 
-export const alt =
-  "Bika Bakery — Кондитерское ателье · Authentic Old School Recipes · Ташкент";
-export const size = {
-  width: 1200,
-  height: 630,
-};
+export const alt = "Bika Bakery — авторские торты и выпечка в Ташкенте";
+export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OgImage() {
+const PINK = "#F3C5CF";
+const CLARET = "#5C0B22";
+const COCOA = "#24120E";
+
+// Ganache drips hanging from the top band: [left, width, length]
+const DRIPS: [number, number, number][] = [
+  [40, 34, 70],
+  [118, 52, 150],
+  [236, 28, 64],
+  [318, 44, 118],
+  [470, 60, 196],
+  [600, 30, 82],
+  [690, 46, 132],
+  [828, 36, 76],
+  [930, 56, 170],
+  [1060, 32, 96],
+  [1130, 48, 140],
+];
+
+/** Fetch a TTF subset of a Google font (Satori can't read woff2). */
+async function loadFont(family: string, axes: string, text: string) {
+  try {
+    const css = await (
+      await fetch(
+        `https://fonts.googleapis.com/css2?family=${family}:${axes}&text=${encodeURIComponent(text)}`
+      )
+    ).text();
+    const url = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/)?.[1];
+    if (!url) return null;
+    const res = await fetch(url);
+    return res.ok ? await res.arrayBuffer() : null;
+  } catch {
+    return null;
+  }
+}
+
+export default async function OgImage() {
+  const line = "Авторские торты и выпечка";
+  const [display, text] = await Promise.all([
+    loadFont("Noto+Serif+Display", "wght@400", "Bika"),
+    loadFont("Ysabeau+Office", "wght@400", `${line}Ташкент · t.me/bika_bakery`),
+  ]);
+  const fonts = [
+    display && { name: "Display", data: display, weight: 400 as const, style: "normal" as const },
+    text && { name: "Text", data: text, weight: 400 as const, style: "normal" as const },
+  ].filter(Boolean) as { name: string; data: ArrayBuffer; weight: 400; style: "normal" }[];
+
   return new ImageResponse(
     (
       <div
         style={{
-          height: "100%",
           width: "100%",
+          height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          backgroundColor: "#FBF7F4",
-          color: "#211514",
-          padding: "64px 72px",
           position: "relative",
+          backgroundColor: PINK,
+          fontFamily: "Text",
         }}
       >
         <div
           style={{
             position: "absolute",
-            right: "-90px",
-            top: "-70px",
-            width: "540px",
-            height: "540px",
-            borderRadius: "9999px",
-            backgroundColor: "#F6E5E8",
+            left: 0,
+            top: 0,
+            width: 1200,
+            height: 78,
+            backgroundColor: COCOA,
             display: "flex",
           }}
         />
+        {DRIPS.map(([left, w, len]) => (
+          <div
+            key={left}
+            style={{
+              position: "absolute",
+              left,
+              top: 60,
+              width: w,
+              height: len,
+              backgroundColor: COCOA,
+              borderBottomLeftRadius: w / 2,
+              borderBottomRightRadius: w / 2,
+              display: "flex",
+            }}
+          />
+        ))}
+
         <div
           style={{
             position: "absolute",
-            right: "40px",
-            top: "140px",
-            width: "320px",
-            height: "320px",
-            borderRadius: "9999px",
-            backgroundColor: "#E87EA1",
-            opacity: 0.28,
+            left: 56,
+            bottom: 10,
+            fontFamily: "Display",
+            fontSize: 350,
+            lineHeight: 1,
+            letterSpacing: "-0.04em",
+            color: CLARET,
             display: "flex",
-          }}
-        />
-
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            width: "100%",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-            <div
-              style={{
-                width: "14px",
-                height: "14px",
-                borderRadius: "9999px",
-                backgroundColor: "#E87EA1",
-              }}
-            />
-            <span
-              style={{
-                fontSize: 20,
-                letterSpacing: "0.26em",
-                textTransform: "uppercase",
-                color: "#6E182B",
-              }}
-            >
-              TASHKENT · DUBAI · 8 LOCATIONS
-            </span>
-          </div>
-          <span style={{ fontSize: 18, color: "#6F5A57" }}>
-            @bika_bakery · +998 91 001 61 11
-          </span>
+          Bika
         </div>
 
         <div
           style={{
+            position: "absolute",
+            right: 64,
+            bottom: 64,
             display: "flex",
             flexDirection: "column",
-            gap: "18px",
+            alignItems: "flex-end",
+            gap: 8,
+            color: CLARET,
           }}
         >
-          <span
-            style={{
-              fontSize: 24,
-              fontStyle: "italic",
-              color: "#6E182B",
-              fontFamily: "Georgia, serif",
-            }}
-          >
-            Кондитерское ателье · Authentic old school recipes
-          </span>
-          <div
-            style={{
-              fontSize: 96,
-              fontFamily: "Georgia, serif",
-              fontWeight: 600,
-              letterSpacing: "-0.02em",
-              lineHeight: 0.96,
-              color: "#231412",
-            }}
-          >
-            BIKA BAKERY
-          </div>
-          <div
-            style={{
-              fontSize: 28,
-              color: "#6F5A57",
-              maxWidth: "780px",
-              lineHeight: 1.35,
-            }}
-          >
-            Авторская рецептура Диоры Усмановой · D-Cake, Наполеон, Бабки и
-            доставка по Ташкенту 11:30–22:30
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            borderTop: "1px solid rgba(110, 24, 43, 0.16)",
-            paddingTop: "24px",
-            fontSize: 18,
-            color: "#6F5A57",
-          }}
-        >
-          <span>Доставка 11:30 – 22:30 · 8 филиалов в Ташкенте</span>
-          <span style={{ color: "#6E182B", fontWeight: 600 }}>
-            t.me/bika_bakery
-          </span>
+          <span style={{ fontSize: 30 }}>{line}</span>
+          <span style={{ fontSize: 24, opacity: 0.7 }}>Ташкент · t.me/bika_bakery</span>
         </div>
       </div>
     ),
-    {
-      ...size,
-    }
+    { ...size, fonts: fonts.length ? fonts : undefined }
   );
 }

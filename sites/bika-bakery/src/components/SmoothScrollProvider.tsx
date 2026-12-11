@@ -16,6 +16,7 @@ interface SmoothScrollContextValue {
   unlockScroll: () => void;
   scrollToHash: (hash: string) => void;
   scrollToTop: () => void;
+  scrollToY: (y: number) => void;
 }
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue>({
@@ -23,6 +24,7 @@ const SmoothScrollContext = createContext<SmoothScrollContextValue>({
   unlockScroll: () => {},
   scrollToHash: () => {},
   scrollToTop: () => {},
+  scrollToY: () => {},
 });
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
@@ -107,9 +109,9 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     if (!el) return;
     const isCoarseTouch = window.matchMedia("(pointer: coarse)").matches;
     if (!isCoarseTouch && lenisRef.current) {
-      lenisRef.current.scrollTo(el, { offset: -64, duration: 1.0 });
+      lenisRef.current.scrollTo(el, { offset: 0, duration: 1.2 });
     } else {
-      const top = el.getBoundingClientRect().top + window.scrollY - 64;
+      const top = el.getBoundingClientRect().top + window.scrollY;
       window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
     }
   }, []);
@@ -124,9 +126,19 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     }
   }, []);
 
+  const scrollToY = useCallback((y: number) => {
+    if (typeof window === "undefined") return;
+    const isCoarseTouch = window.matchMedia("(pointer: coarse)").matches;
+    if (!isCoarseTouch && lenisRef.current) {
+      lenisRef.current.scrollTo(y, { duration: 1.2 });
+    } else {
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
+  }, []);
+
   const value = useMemo(
-    () => ({ lockScroll, unlockScroll, scrollToHash, scrollToTop }),
-    [lockScroll, unlockScroll, scrollToHash, scrollToTop]
+    () => ({ lockScroll, unlockScroll, scrollToHash, scrollToTop, scrollToY }),
+    [lockScroll, unlockScroll, scrollToHash, scrollToTop, scrollToY]
   );
 
   return (

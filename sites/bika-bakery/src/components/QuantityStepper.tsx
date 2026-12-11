@@ -33,15 +33,14 @@ export function QuantityStepper({
       <button
         type="button"
         onClick={onAdd}
-        className={`flex w-full items-center justify-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] whitespace-nowrap transition-all duration-200 active:scale-[0.98] ${
-          compact ? "h-10 px-3.5" : "h-11 px-4"
+        className={`flex w-full items-center justify-center gap-2 text-[15px] font-medium whitespace-nowrap transition-colors duration-300 active:scale-[0.99] ${
+          compact ? "h-10 px-4" : "h-12 px-5"
         } ${
           isDark
-            ? "bg-[#F6E5E8] font-semibold text-[#231412] hover:bg-[#E87EA1] hover:text-[#231412]"
-            : "bg-[#6E182B] font-medium text-[#FBF7F4] hover:bg-[#541120]"
+            ? "bg-pink text-claret hover:bg-porcelain"
+            : "bg-claret text-porcelain hover:bg-cocoa"
         }`}
       >
-        <Plus className="h-3.5 w-3.5 shrink-0" />
         <span>{addLabel}</span>
       </button>
     );
@@ -49,12 +48,12 @@ export function QuantityStepper({
 
   return (
     <div
-      className={`flex w-full items-center justify-between gap-2 px-1.5 ${
-        compact ? "h-10" : "h-11"
+      className={`flex w-full items-center justify-between gap-2 ${
+        compact ? "h-10" : "h-12"
       } ${
         isDark
-          ? "bg-white/[0.12] text-[#FBF7F4]"
-          : "bg-[#F6E5E8] text-[#211514]"
+          ? "bg-porcelain/[0.12] text-porcelain"
+          : "bg-claret text-porcelain"
       }`}
     >
       <button
@@ -62,23 +61,23 @@ export function QuantityStepper({
         onClick={onDecrement}
         aria-label={removeAriaLabel}
         className={`flex shrink-0 items-center justify-center transition-colors ${
-          compact ? "h-7 w-7" : "h-8 w-8"
+          compact ? "h-10 w-10" : "h-12 w-12"
         } ${
           isDark
-            ? "bg-white/[0.14] text-[#FBF7F4] hover:bg-[#E87EA1] hover:text-[#231412]"
-            : "bg-[#FBF7F4] text-[#211514] hover:bg-[#6E182B] hover:text-[#FBF7F4]"
+            ? "text-porcelain hover:bg-porcelain/[0.14]"
+            : "text-porcelain hover:bg-cocoa"
         }`}
       >
         {qty === 1 ? (
           <Trash2
-            className={`h-3.5 w-3.5 ${isDark ? "text-[#E87EA1]" : "text-[#6E182B]"}`}
+            className={`h-3.5 w-3.5 ${isDark ? "text-rose" : "text-pink"}`}
           />
         ) : (
           <Minus className="h-3.5 w-3.5" />
         )}
       </button>
 
-      <span className="truncate whitespace-nowrap font-mono text-xs font-semibold tabular-nums">
+      <span className="truncate text-[15px] whitespace-nowrap tabular" aria-live="polite">
         {inBagLabel ? `${inBagLabel}: ${qty}` : qty}
       </span>
 
@@ -87,11 +86,11 @@ export function QuantityStepper({
         onClick={onAdd}
         aria-label={addAriaLabel}
         className={`flex shrink-0 items-center justify-center transition-colors ${
-          compact ? "h-7 w-7" : "h-8 w-8"
+          compact ? "h-10 w-10" : "h-12 w-12"
         } ${
           isDark
-            ? "bg-[#F6E5E8] text-[#231412] hover:bg-[#E87EA1]"
-            : "bg-[#6E182B] text-[#FBF7F4] hover:bg-[#541120]"
+            ? "text-porcelain hover:bg-porcelain/[0.14]"
+            : "text-porcelain hover:bg-cocoa"
         }`}
       >
         <Plus className="h-3.5 w-3.5" />

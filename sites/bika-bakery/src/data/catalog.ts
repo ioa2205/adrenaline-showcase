@@ -54,7 +54,7 @@ export const CATALOG: MenuItem[] = [
     id: "d-cake",
     category: "cakes",
     displayMode: "featured",
-    image: "/images/d-cake.png",
+    image: "/images/d-cake.webp",
     vitrineFeatured: true,
     badge: "signature",
     variants: [
@@ -111,7 +111,7 @@ export const CATALOG: MenuItem[] = [
     id: "napoleon",
     category: "cakes",
     displayMode: "featured",
-    image: "/images/napoleon.png",
+    image: "/images/napoleon.webp",
     vitrineFeatured: true,
     badge: "oldSchool",
     variants: [
@@ -168,7 +168,7 @@ export const CATALOG: MenuItem[] = [
     id: "meringue-cake",
     category: "cakes",
     displayMode: "featured",
-    image: "/images/meringue-cake.png",
+    image: "/images/meringue-cake.webp",
     vitrineFeatured: true,
     badge: "signature",
     variants: [
@@ -225,7 +225,7 @@ export const CATALOG: MenuItem[] = [
     id: "san-sebastian",
     category: "cakes",
     displayMode: "featured",
-    image: "/images/san-sebastian.png",
+    image: "/images/san-sebastian.webp",
     vitrineFeatured: true,
     badge: "signature",
     variants: [
@@ -282,7 +282,7 @@ export const CATALOG: MenuItem[] = [
     id: "tarte-tatin",
     category: "cakes",
     displayMode: "featured",
-    image: "/images/tarte-tatin.png",
+    image: "/images/tarte-tatin.webp",
     vitrineFeatured: true,
     badge: "oldSchool",
     variants: [
@@ -339,7 +339,7 @@ export const CATALOG: MenuItem[] = [
     id: "sachertorte",
     category: "cakes",
     displayMode: "featured",
-    image: "/images/sacher-marble.png",
+    image: "/images/sacher-marble.webp",
     badge: "oldSchool",
     variants: [
       {
@@ -395,7 +395,7 @@ export const CATALOG: MenuItem[] = [
     id: "marble-cake",
     category: "cakes",
     displayMode: "ledger",
-    image: "/images/sacher-marble.png",
+    image: "/images/sacher-marble.webp",
     variants: [
       {
         key: "slice",
@@ -450,7 +450,7 @@ export const CATALOG: MenuItem[] = [
     id: "birds-milk",
     category: "cakes",
     displayMode: "ledger",
-    image: "/images/napoleon.png",
+    image: "/images/napoleon.webp",
     badge: "oldSchool",
     variants: [
       {
@@ -508,7 +508,7 @@ export const CATALOG: MenuItem[] = [
     id: "poppy-babka",
     category: "pastries",
     displayMode: "featured",
-    image: "/images/poppy-babka.png",
+    image: "/images/poppy-babka.webp",
     vitrineFeatured: true,
     badge: "oldSchool",
     variants: [
@@ -565,7 +565,7 @@ export const CATALOG: MenuItem[] = [
     id: "wafer-strawberry",
     category: "pastries",
     displayMode: "featured",
-    image: "/images/wafer-cookies.png",
+    image: "/images/wafer-cookies.webp",
     badge: "signature",
     variants: [
       {
@@ -621,7 +621,7 @@ export const CATALOG: MenuItem[] = [
     id: "cinnamon-babka",
     category: "pastries",
     displayMode: "ledger",
-    image: "/images/poppy-babka.png",
+    image: "/images/poppy-babka.webp",
     badge: "oldSchool",
     variants: [
       {
@@ -677,7 +677,7 @@ export const CATALOG: MenuItem[] = [
     id: "hazelnut-cookie",
     category: "pastries",
     displayMode: "ledger",
-    image: "/images/wafer-cookies.png",
+    image: "/images/wafer-cookies.webp",
     variants: [
       {
         key: "oat-hazelnut",
@@ -732,7 +732,7 @@ export const CATALOG: MenuItem[] = [
     id: "pistachio-kartoshka",
     category: "pastries",
     displayMode: "ledger",
-    image: "/images/sacher-marble.png",
+    image: "/images/sacher-marble.webp",
     variants: [
       {
         key: "piece",
@@ -780,7 +780,7 @@ export const CATALOG: MenuItem[] = [
     id: "natural-zephyr",
     category: "pastries",
     displayMode: "ledger",
-    image: "/images/meringue-cake.png",
+    image: "/images/meringue-cake.webp",
     variants: [
       {
         key: "100g",
@@ -837,7 +837,7 @@ export const CATALOG: MenuItem[] = [
     id: "leopard-coffee",
     category: "bar",
     displayMode: "featured",
-    image: "/images/leopard-coffee.png",
+    image: "/images/leopard-coffee.webp",
     badge: "thursday",
     variants: [
       {
@@ -886,7 +886,7 @@ export const CATALOG: MenuItem[] = [
     id: "marie-antoinette-tea",
     category: "bar",
     displayMode: "featured",
-    image: "/images/atelier-catering.png",
+    image: "/images/atelier-catering.webp",
     variants: [
       {
         key: "250ml",
@@ -941,7 +941,7 @@ export const CATALOG: MenuItem[] = [
     id: "strawberry-latte",
     category: "bar",
     displayMode: "ledger",
-    image: "/images/leopard-coffee.png",
+    image: "/images/leopard-coffee.webp",
     badge: "seasonal",
     variants: [
       {
@@ -990,7 +990,7 @@ export const CATALOG: MenuItem[] = [
     id: "cappuccino-latte",
     category: "bar",
     displayMode: "ledger",
-    image: "/images/leopard-coffee.png",
+    image: "/images/leopard-coffee.webp",
     variants: [
       {
         key: "regular",
@@ -1045,7 +1045,7 @@ export const CATALOG: MenuItem[] = [
     id: "americano",
     category: "bar",
     displayMode: "ledger",
-    image: "/images/leopard-coffee.png",
+    image: "/images/leopard-coffee.webp",
     variants: [
       {
         key: "single",
@@ -1100,7 +1100,7 @@ export const CATALOG: MenuItem[] = [
     id: "berry-mors",
     category: "bar",
     displayMode: "ledger",
-    image: "/images/leopard-coffee.png",
+    image: "/images/leopard-coffee.webp",
     variants: [
       {
         key: "300ml",
@@ -1157,7 +1157,7 @@ export const CATALOG: MenuItem[] = [
     id: "balanced-salad",
     category: "savory",
     displayMode: "featured",
-    image: "/images/balanced-salad.png",
+    image: "/images/balanced-salad.webp",
     badge: "protein",
     macros: {
       ru: "390 ккал · Б 32 г · Ж 16 г · У 30 г",
@@ -1211,7 +1211,7 @@ export const CATALOG: MenuItem[] = [
     id: "guacamole-toast",
     category: "savory",
     displayMode: "featured",
-    image: "/images/guacamole-toast.png",
+    image: "/images/guacamole-toast.webp",
     variants: [
       {
         key: "serving",
@@ -1283,7 +1283,7 @@ export interface AtelierRecipe {
 export const ATELIER_RECIPES: AtelierRecipe[] = [
   {
     id: "d-cake",
-    image: "/images/d-cake.png",
+    image: "/images/d-cake.webp",
     spongeHex: "#361D17",
     creamHex: "#5A2F24",
     glazeHex: "#20100D",
@@ -1305,7 +1305,7 @@ export const ATELIER_RECIPES: AtelierRecipe[] = [
   },
   {
     id: "napoleon",
-    image: "/images/napoleon.png",
+    image: "/images/napoleon.webp",
     spongeHex: "#D9AC72",
     creamHex: "#FFF5E6",
     glazeHex: "#F5DFC0",
@@ -1327,7 +1327,7 @@ export const ATELIER_RECIPES: AtelierRecipe[] = [
   },
   {
     id: "marble",
-    image: "/images/sacher-marble.png",
+    image: "/images/sacher-marble.webp",
     spongeHex: "#EDD2B3",
     creamHex: "#FBF3EB",
     glazeHex: "#592D21",
@@ -1349,7 +1349,7 @@ export const ATELIER_RECIPES: AtelierRecipe[] = [
   },
   {
     id: "sacher",
-    image: "/images/sacher-marble.png",
+    image: "/images/sacher-marble.webp",
     spongeHex: "#3C1E18",
     creamHex: "#D17B3A",
     glazeHex: "#1D0E0C",
@@ -1371,7 +1371,7 @@ export const ATELIER_RECIPES: AtelierRecipe[] = [
   },
   {
     id: "birds-milk",
-    image: "/images/napoleon.png",
+    image: "/images/napoleon.webp",
     spongeHex: "#DFB074",
     creamHex: "#FFFDF9",
     glazeHex: "#2B1713",
@@ -1393,7 +1393,7 @@ export const ATELIER_RECIPES: AtelierRecipe[] = [
   },
   {
     id: "meringue",
-    image: "/images/meringue-cake.png",
+    image: "/images/meringue-cake.webp",
     spongeHex: "#FBF1E4",
     creamHex: "#FFFDFB",
     glazeHex: "#F5DFE4",
