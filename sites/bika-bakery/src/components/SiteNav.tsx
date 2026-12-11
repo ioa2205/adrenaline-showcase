@@ -20,7 +20,7 @@ const LANGS: { id: Language; label: string }[] = [
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex flex-col items-center leading-none ${className}`}>
-      <span className="f-display text-[27px] font-[460] tracking-[-0.02em] lg:text-[30px]">Bika</span>
+      <span className="f-display text-[27px] font-[460] tracking-[-0.02em] lg:text-[30px]">Bika</span>{" "}
       <span className="mt-[3px] text-[8px] font-semibold tracking-[0.42em] pl-[0.42em] opacity-80">
         BAKERY
       </span>
@@ -60,6 +60,7 @@ export function SiteNav() {
   const [tone, setTone] = useState<"dark" | "light">("dark");
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [bar, setBar] = useState<string | null>(null);
 
   // Nav colour follows the section under it.
   useEffect(() => {
@@ -70,14 +71,20 @@ export function SiteNav() {
       const probe = 30;
       const sections = document.querySelectorAll<HTMLElement>("[data-tone]");
       let next: "dark" | "light" = "dark";
+      let fill: string | null = null;
       for (const s of sections) {
         const r = s.getBoundingClientRect();
         if (r.top <= probe && r.bottom > probe) {
           next = s.dataset.tone === "dark" ? "dark" : "light";
+          const bg = getComputedStyle(s).backgroundColor;
+          fill = bg === "rgba(0, 0, 0, 0)" || bg === "transparent" ? null : bg;
         }
       }
       setTone(next);
       const y = window.scrollY;
+      // Past the hero the nav gets a fill in the colour of the section below,
+      // so it never sits on top of text when it slides back in.
+      setBar(y > window.innerHeight * 0.9 ? fill : null);
       if (Math.abs(y - lastY) > 6) {
         setHidden(y > lastY && y > window.innerHeight * 1.2);
         lastY = y;
@@ -127,11 +134,19 @@ export function SiteNav() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[transform,color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${ink} ${
+        className={`fixed inset-x-0 top-0 z-50 transition-[translate,color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${ink} ${
           hidden && !open ? "-translate-y-full" : "translate-y-0"
         }`}
       >
-        <div className="nav-in flex h-16 items-center justify-between page-x lg:h-[76px]">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 backdrop-blur-md transition-[background-color,opacity] duration-500"
+          style={{
+            backgroundColor: bar ? `color-mix(in srgb, ${bar} 90%, transparent)` : "transparent",
+            opacity: bar ? 1 : 0,
+          }}
+        />
+        <div className="nav-in relative flex h-16 items-center justify-between page-x lg:h-[76px]">
           <button
             type="button"
             onClick={() => scrollToTop()}
@@ -157,9 +172,8 @@ export function SiteNav() {
               type="button"
               onClick={openCart}
               className="flex items-center gap-2 text-[15px]"
-              aria-label={`${c.bag}: ${totalCount}`}
             >
-              <span className="link-draw">{c.bag}</span>
+              <span className="link-draw">{c.bag}</span>{" "}
               <span
                 className={`flex h-[22px] min-w-[22px] items-center justify-center rounded-full px-1.5 text-[12px] font-semibold tabular transition-colors duration-500 ${
                   tone === "dark" ? "bg-pink text-claret" : "bg-claret text-porcelain"

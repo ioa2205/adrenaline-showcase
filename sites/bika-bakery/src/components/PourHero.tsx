@@ -70,7 +70,7 @@ float edgeY(float x) {
 
 float field(vec2 p) {
   float fe = uFill * uFill * (3.0 - 2.0 * uFill);
-  float flood = fe * 1.5;
+  float flood = fe * 1.0;
   float d = p.y - (edgeY(p.x) + flood);
   for (int i = 0; i < ${N}; i++) {
     vec4 dr = uDrips[i];
@@ -322,20 +322,20 @@ export function PourHero() {
 
       {/* Mobile: a column. Desktop: an editorial composition. */}
       <div className="relative flex h-full flex-col items-center lg:block">
-        <div className="h-[15svh] shrink-0 lg:hidden" />
+        <div className="h-[13svh] shrink-0 lg:hidden" />
 
         <figure
           data-hero-photo
-          className="relative z-10 w-[min(56vw,31svh)] shrink-0 lg:absolute lg:top-[21vh] lg:left-[47%] lg:w-[min(25vw,47vh)]"
+          className="relative z-10 w-[min(62vw,29svh)] shrink-0 lg:absolute lg:top-[21vh] lg:left-[47%] lg:w-[min(25vw,47vh)]"
         >
-          <div data-hero-clip className="relative aspect-[3/4] overflow-hidden bg-cocoa-soft">
+          <div data-hero-clip className="relative aspect-[3/4] overflow-hidden bg-rose/60">
             <Image
               data-hero-img
               src="/images/d-cake.webp"
               alt={c.photoCaption}
               fill
               preload
-              sizes="(min-width: 1024px) 24vw, 56vw"
+              sizes="(min-width: 1024px) 25vw, 62vw"
               className="object-cover"
             />
           </div>
@@ -350,7 +350,7 @@ export function PourHero() {
         <div
           data-hero-word
           aria-hidden="true"
-          className="pointer-events-none relative z-0 -mt-[0.3em] w-full text-center text-[39vw] leading-[0.8] lg:absolute lg:bottom-[0.02em] lg:left-0 lg:mt-0 lg:text-left lg:text-[min(30vw,60vh)] page-x"
+          className="pointer-events-none relative z-0 -mt-[0.22em] w-full text-center text-[min(39vw,21svh)] leading-[0.8] lg:absolute lg:bottom-[0.02em] lg:left-0 lg:mt-0 lg:text-left lg:text-[min(30vw,60vh)] page-x"
         >
           <span className="f-display inline-block font-[440] tracking-[-0.035em]">
             {["B", "i", "k", "a"].map((ch, i) => (
@@ -375,7 +375,7 @@ export function PourHero() {
             className="max-w-[34ch] text-[15px] leading-[1.5] text-claret/85 lg:max-w-[24ch] lg:text-[17px]"
           >
             {c.lead}
-            <span className="lg:hidden"> {c.facts[0]}. {c.facts[1]}.</span>
+            <span className="lg:hidden [@media(max-height:640px)]:hidden"> {c.facts[0]}. {c.facts[1]}.</span>
           </p>
           <div data-intro className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <button

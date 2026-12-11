@@ -72,7 +72,7 @@ export function Manifesto() {
     <section
       ref={rootRef}
       data-tone="dark"
-      className="relative z-10 bg-cocoa pt-[14vh] pb-[18vh] text-porcelain lg:pt-[18vh] lg:pb-[22vh]"
+      className="relative z-10 bg-cocoa pt-[5vh] pb-[18vh] text-porcelain lg:pt-[9vh] lg:pb-[22vh]"
     >
       <div className="page-x">
         <p

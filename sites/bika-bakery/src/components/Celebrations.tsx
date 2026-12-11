@@ -11,7 +11,7 @@ import { useIsClient } from "@/lib/useIsClient";
 const GUESTS = ["10", "20", "40", "80+"];
 
 const field =
-  "h-[52px] w-full bg-porcelain/55 px-4 text-[16px] text-ink placeholder:text-ink/40 outline-none transition-colors duration-300 focus:bg-porcelain";
+  "h-[52px] w-full bg-porcelain/55 px-4 text-[16px] text-ink placeholder:text-ink/55 outline-none transition-colors duration-300 focus:bg-porcelain";
 
 export function Celebrations() {
   const { lang } = useLanguage();
@@ -92,11 +92,11 @@ export function Celebrations() {
           </p>
           <dl className="mt-8 grid max-w-[460px] grid-cols-2 gap-x-6 text-[15px] lg:mt-10">
             <div>
-              <dt className="text-claret/65">{c.wholeFrom}</dt>
+              <dt className="text-claret/75">{c.wholeFrom}</dt>
               <dd className="f-semi mt-1 text-[26px] tabular">{formatPrice(wholeD, lang)}</dd>
             </div>
             <div>
-              <dt className="text-claret/65">{napoleon?.[lang].name}</dt>
+              <dt className="text-claret/75">{napoleon?.[lang].name}</dt>
               <dd className="f-semi mt-1 text-[26px] tabular">{formatPrice(wholeN, lang)}</dd>
             </div>
           </dl>
@@ -115,7 +115,7 @@ export function Celebrations() {
           <h3 className="f-semi text-[30px] leading-tight lg:text-[36px]">{c.formTitle}</h3>
 
           <fieldset className="mt-8">
-            <legend className="text-[14px] text-claret/70">{c.eventLabel}</legend>
+            <legend className="text-[14px] text-claret/75">{c.eventLabel}</legend>
             <div className="mt-3 flex flex-wrap gap-2">
               {c.eventTypes.map((ev, i) => (
                 <button
@@ -135,7 +135,7 @@ export function Celebrations() {
 
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             <fieldset>
-              <legend className="text-[14px] text-claret/70">{c.guestsLabel}</legend>
+              <legend className="text-[14px] text-claret/75">{c.guestsLabel}</legend>
               <div className="mt-3 flex gap-2">
                 {GUESTS.map((g) => (
                   <button
@@ -153,7 +153,7 @@ export function Celebrations() {
               </div>
             </fieldset>
             <label className="block">
-              <span className="text-[14px] text-claret/70">{c.dateLabel}</span>
+              <span className="text-[14px] text-claret/75">{c.dateLabel}</span>
               <input
                 type="date"
                 min={minDate}
@@ -166,7 +166,7 @@ export function Celebrations() {
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="text-[14px] text-claret/70">{c.nameLabel}</span>
+              <span className="text-[14px] text-claret/75">{c.nameLabel}</span>
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -176,7 +176,7 @@ export function Celebrations() {
               />
             </label>
             <label className="block">
-              <span className="text-[14px] text-claret/70">{c.phoneLabel} *</span>
+              <span className="text-[14px] text-claret/75">{c.phoneLabel} *</span>
               <input
                 type="tel"
                 inputMode="tel"
@@ -195,7 +195,7 @@ export function Celebrations() {
           </div>
 
           <label className="mt-4 block">
-            <span className="text-[14px] text-claret/70">{c.notesLabel}</span>
+            <span className="text-[14px] text-claret/75">{c.notesLabel}</span>
             <textarea
               value={notes}
               onChange={(e) => setNotes(e.target.value)}

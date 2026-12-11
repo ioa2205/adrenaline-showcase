@@ -123,7 +123,7 @@ export const COPY: Record<Language, SiteCopy> = {
       facts: ["Восемь адресов в Ташкенте", "Доставка с 11:30 до 22:30"],
       cta: "Выбрать торт",
       secondary: "Заказать в Telegram",
-      photoCaption: "D-Cake с кремом D Cream",
+      photoCaption: "D-Cake с кремом D\u00a0Cream",
     },
     manifesto: {
       text: "Мы не придумываем новые десерты. Мы печём те, что пекли дома, и доводим их до уровня ателье.",
@@ -216,7 +216,7 @@ export const COPY: Record<Language, SiteCopy> = {
       facts: ["Toshkentda sakkizta manzil", "Yetkazib berish 11:30 dan 22:30 gacha"],
       cta: "Tort tanlash",
       secondary: "Telegramda buyurtma",
-      photoCaption: "D Cream kremli D-Cake",
+      photoCaption: "D\u00a0Cream kremli D-Cake",
     },
     manifesto: {
       text: "Biz yangi desert o‘ylab topmaymiz. Uyda pishirilganlarini pishiramiz va ularni atelye darajasiga yetkazamiz.",
@@ -309,7 +309,7 @@ export const COPY: Record<Language, SiteCopy> = {
       facts: ["Eight places in Tashkent", "Delivery from 11:30 to 22:30"],
       cta: "Choose a cake",
       secondary: "Order on Telegram",
-      photoCaption: "D-Cake with D Cream",
+      photoCaption: "D-Cake with D\u00a0Cream",
     },
     manifesto: {
       text: "We don’t invent new desserts. We bake the ones we grew up with, and finish them to atelier standard.",

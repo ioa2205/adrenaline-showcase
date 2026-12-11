@@ -79,14 +79,14 @@ function Row({
                 aria-checked={x.key === v.key}
                 onClick={() => setKey(x.key)}
                 className={`text-[14px] whitespace-nowrap transition-colors ${
-                  x.key === v.key ? "text-ink link-under" : "text-ink/45 hover:text-ink/75"
+                  x.key === v.key ? "text-ink link-under" : "text-muted hover:text-ink"
                 }`}
               >
                 {vLabel(x, lang)}
               </button>
             ))}
           {item.variants.length === 1 && (
-            <span className="text-[14px] whitespace-nowrap text-ink/55">{vLabel(v, lang)}</span>
+            <span className="text-[14px] whitespace-nowrap text-muted">{vLabel(v, lang)}</span>
           )}
         </div>
         <span className="hidden min-w-[10ch] text-right text-[16px] whitespace-nowrap tabular text-ink lg:block">
@@ -181,7 +181,7 @@ export function Vitrine({ onInspect }: { onInspect: (item: MenuItem, variantKey:
         <div
           role="tablist"
           aria-label={c.title}
-          className="no-scrollbar -mx-[clamp(20px,4vw,64px)] mt-12 flex gap-7 overflow-x-auto px-[clamp(20px,4vw,64px)] lg:mt-20 lg:gap-10"
+          className="mt-12 flex flex-wrap gap-x-7 gap-y-3 lg:mt-20 lg:gap-x-10"
         >
           {CATEGORIES.map((k) => (
             <button
@@ -191,21 +191,23 @@ export function Vitrine({ onInspect }: { onInspect: (item: MenuItem, variantKey:
               aria-selected={cat === k}
               onClick={() => setCat(k)}
               className={`shrink-0 pb-1 text-[16px] whitespace-nowrap transition-colors lg:text-[18px] ${
-                cat === k ? "text-claret link-under" : "text-ink/45 hover:text-ink/80"
+                cat === k ? "text-claret link-under" : "text-muted hover:text-ink"
               }`}
             >
               {t.menu.categories[k]}
-              <sup className="ml-1 text-[11px] tabular opacity-70">{counts[k]}</sup>
+              <sup className="ml-1 text-[11px] tabular">{counts[k]}</sup>
             </button>
           ))}
         </div>
 
-        <ul key={cat} className="mt-6 lg:mt-10" role="tabpanel">
-          {items.map((item) => (
-            <Row key={`${item.id}-${lang}`} item={item} onInspect={onInspect} onHover={setPreview} />
-          ))}
-          <li aria-hidden="true" className="hairline" />
-        </ul>
+        <div key={cat} role="tabpanel" aria-label={t.menu.categories[cat]} className="mt-6 lg:mt-10">
+          <ul>
+            {items.map((item) => (
+              <Row key={`${item.id}-${lang}`} item={item} onInspect={onInspect} onHover={setPreview} />
+            ))}
+          </ul>
+          <div aria-hidden="true" className="hairline" />
+        </div>
         <p className="mt-6 text-[13px] text-muted">{c.priceNote}</p>
       </div>
 

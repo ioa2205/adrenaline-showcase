@@ -170,7 +170,7 @@ export function Finale() {
             </a>
             <span>{c.deliveryHours}</span>
           </div>
-          <div className="flex flex-col gap-1 text-claret/70 lg:items-end">
+          <div className="flex flex-col gap-1 text-claret/75 lg:items-end">
             <span>{c.rights}</span>
             <span className="text-[13px]">{c.note}</span>
           </div>

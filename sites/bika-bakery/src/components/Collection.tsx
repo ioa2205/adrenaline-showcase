@@ -118,7 +118,7 @@ export function Collection({ onInspect }: { onInspect: (item: MenuItem, variantK
     () => LOOK_IDS.map((id) => CATALOG.find((m) => m.id === id)).filter(Boolean) as MenuItem[],
     []
   );
-  const rootRef = useRef<HTMLElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
@@ -128,7 +128,8 @@ export function Collection({ onInspect }: { onInspect: (item: MenuItem, variantK
   const [variantByLook, setVariantByLook] = useState<Record<string, string>>({});
   const prevIndex = useRef(0);
 
-  // Scroll-driven stage: pins the section and pours one cake over the next.
+  // Scroll-driven stage: a sticky screen inside a tall wrapper; scroll pours one
+  // cake over the next. CSS sticky (not a GSAP pin) keeps layout stable.
   useEffect(() => {
     const root = rootRef.current;
     const stage = stageRef.current;
@@ -209,8 +210,7 @@ export function Collection({ onInspect }: { onInspect: (item: MenuItem, variantK
       ScrollTrigger.create({
         trigger: root,
         start: "top top",
-        end: () => `+=${(n - 1) * window.innerHeight * 0.95}`,
-        pin: true,
+        end: "bottom bottom",
         scrub: 0.7,
         invalidateOnRefresh: true,
         onRefresh: (self) => {
@@ -264,150 +264,160 @@ export function Collection({ onInspect }: { onInspect: (item: MenuItem, variantK
   };
 
   return (
-    <section
+    <div
       ref={rootRef}
       id="collection"
-      data-tone="light"
-      aria-roledescription="carousel"
-      aria-label={c.title}
-      className="relative h-[100svh] overflow-hidden bg-porcelain text-ink"
+      className="relative bg-porcelain"
+      style={{ height: `${100 + (looks.length - 1) * 95}svh` }}
     >
-      <div className="flex h-full flex-col lg:flex-row-reverse">
-        {/* Stage */}
-        <div
-          ref={stageRef}
-          className="relative h-[50svh] w-full shrink-0 overflow-hidden bg-cocoa lg:h-full lg:w-[57%]"
-        >
-          {looks.map((l, i) => (
-            <Image
-              key={l.id}
-              src={l.image}
-              alt={i === index ? l[lang].name : ""}
-              aria-hidden={i !== index}
-              fill
-              sizes="(min-width: 1024px) 57vw, 100vw"
-              loading={i === 0 ? "eager" : "lazy"}
-              className={`object-cover transition-opacity duration-700 ${
-                i === index ? "opacity-100" : "opacity-0"
-              }`}
-            />
-          ))}
-          <canvas
-            ref={canvasRef}
-            aria-hidden="true"
-            className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${
-              glReady ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        </div>
-
-        {/* Text */}
-        <div className="relative flex min-h-0 flex-1 flex-col page-x pt-5 pb-[max(20px,3svh)] lg:pt-[calc(76px+5vh)] lg:pb-10">
-          <div className="flex items-baseline justify-between text-[14px] text-muted lg:text-[15px]">
-            <span className="hidden lg:inline">{c.title}</span>
-            <span className="tabular">
-              {c.look} {index + 1} <span className="opacity-60">{c.of} {looks.length}</span>
-            </span>
-          </div>
-
-          <div ref={textRef} className="flex min-h-0 flex-1 flex-col justify-center" aria-live="polite">
-            <div className="overflow-hidden pb-[0.06em]">
-              <h2
-                data-look-line
-                className="f-condensed text-[clamp(56px,17vw,96px)] leading-[0.9] font-[360] tracking-[-0.01em] text-claret [text-wrap:balance] lg:text-[clamp(84px,9.6vw,184px)]"
-              >
-                {look[lang].name}
-              </h2>
-            </div>
-            <div className="overflow-hidden">
-              <p
-                data-look-line
-                className="mt-3 max-w-[36ch] text-[15px] leading-[1.5] text-ink/75 lg:mt-6 lg:text-[17px]"
-              >
-                {look[lang].subtitle}
-              </p>
-            </div>
-
-            <div data-look-line className="mt-5 lg:mt-10">
-              <div className="flex flex-wrap gap-x-6 gap-y-1" role="radiogroup" aria-label={look[lang].name}>
-                {look.variants.map((v) => {
-                  const active = v.key === chosen.key;
-                  return (
-                    <button
-                      key={v.key}
-                      type="button"
-                      role="radio"
-                      aria-checked={active}
-                      onClick={() => setVariantByLook((s) => ({ ...s, [look.id]: v.key }))}
-                      className={`py-1 text-left text-[15px] transition-colors lg:text-[16px] ${
-                        active ? "text-ink" : "text-ink/45 hover:text-ink/75"
-                      }`}
-                    >
-                      <span className={active ? "link-under" : ""}>{variantLabel(v, lang)}</span>
-                      <span className="ml-2 tabular">{formatPrice(v.price, lang)}</span>
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="mt-4 flex items-center gap-6 lg:mt-6">
-                <button
-                  type="button"
-                  onClick={() =>
-                    addItem({
-                      lineId: buildMenuLineId(look.id, chosen.key),
-                      kind: "menu",
-                      sourceId: look.id,
-                      variantKey: chosen.key,
-                      name: look[lang].name,
-                      subtitle: look[lang].subtitle,
-                      image: look.image,
-                      unitPrice: chosen.price,
-                      variantLabel: variantLabel(chosen, lang),
-                    })
-                  }
-                  className="h-12 bg-claret px-6 text-[15px] font-medium text-porcelain transition-colors duration-300 hover:bg-cocoa"
-                >
-                  {c.add}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onInspect(look, chosen.key)}
-                  className="link-draw text-[15px] text-ink"
-                >
-                  {c.details}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <ol className="hidden grid-flow-col grid-rows-3 gap-x-8 gap-y-1 text-[14px] lg:grid lg:w-max">
+      <section
+        data-tone="light"
+        aria-roledescription="carousel"
+        aria-label={c.title}
+        className="sticky top-0 h-[100svh] overflow-hidden bg-porcelain text-ink"
+      >
+        <div className="flex h-full flex-col lg:flex-row-reverse">
+          {/* Stage */}
+          <div
+            ref={stageRef}
+            className="relative h-[min(50svh,max(30svh,calc(100svh-390px)))] w-full shrink-0 overflow-hidden bg-cocoa lg:h-full lg:w-[52%] xl:w-[57%]"
+          >
             {looks.map((l, i) => (
-              <li key={l.id}>
-                <button
-                  type="button"
-                  onClick={() => jumpTo(i)}
-                  aria-current={i === index ? "step" : undefined}
-                  className={`transition-colors duration-300 ${
-                    i === index ? "text-claret" : "text-ink/40 hover:text-ink/70"
-                  }`}
-                >
-                  {l[lang].name}
-                </button>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-3 flex gap-1.5 lg:hidden" aria-hidden="true">
-            {looks.map((l, i) => (
-              <span
+              <Image
                 key={l.id}
-                className={`h-[2px] flex-1 transition-colors duration-500 ${
-                  i <= index ? "bg-claret" : "bg-ink/12"
+                src={l.image}
+                alt={i === index ? l[lang].name : ""}
+                aria-hidden={i !== index}
+                fill
+                sizes="(min-width: 1280px) 57vw, (min-width: 1024px) 52vw, 100vw"
+                loading={i === 0 ? "eager" : "lazy"}
+                className={`object-cover transition-opacity duration-700 ${
+                  i === index ? "opacity-100" : "opacity-0"
                 }`}
               />
             ))}
+            <canvas
+              ref={canvasRef}
+              aria-hidden="true"
+              className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${
+                glReady ? "opacity-100" : "opacity-0"
+              }`}
+            />
+          </div>
+
+          {/* Text */}
+          <div className="relative flex min-h-0 flex-1 flex-col page-x pt-5 pb-[max(20px,3svh)] lg:pt-[calc(76px+3vh)] lg:pb-8">
+            <div className="flex items-baseline justify-between text-[14px] text-muted lg:text-[15px]">
+              <span className="hidden lg:inline">{c.title}</span>
+              <span className="tabular">
+                {c.look} {index + 1} {c.of} {looks.length}
+              </span>
+            </div>
+
+            <div
+              ref={textRef}
+              className="flex min-h-0 flex-1 flex-col justify-end pt-3 lg:pt-0 lg:pb-[3vh]"
+              aria-live="polite"
+            >
+              {/* Two lines reserved on desktop; the block sits on a fixed baseline. */}
+              <div className="flex shrink-0 flex-col justify-end overflow-hidden pb-[0.06em] text-[clamp(40px,min(14.5vw,8.2svh),96px)] leading-[0.9] lg:min-h-[1.86em] lg:text-[clamp(60px,min(7.8vw,calc(20vh-54px)),184px)] xl:text-[clamp(60px,min(6.8vw,calc(20vh-54px)),184px)]">
+                <h2
+                  data-look-line
+                  className="f-condensed font-[360] tracking-[-0.01em] text-claret [text-wrap:balance]"
+                >
+                  {look[lang].name}
+                </h2>
+              </div>
+              <div className="shrink-0 overflow-hidden">
+                <p
+                  data-look-line
+                  className="mt-3 max-w-[36ch] text-[15px] leading-[1.5] text-ink/75 lg:mt-5 lg:text-[17px]"
+                >
+                  {look[lang].subtitle}
+                </p>
+              </div>
+
+              <div data-look-line className="mt-4 shrink-0 lg:mt-8">
+                <div className="flex flex-wrap gap-x-6 gap-y-1" role="radiogroup" aria-label={look[lang].name}>
+                  {look.variants.map((v) => {
+                    const active = v.key === chosen.key;
+                    return (
+                      <button
+                        key={v.key}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => setVariantByLook((s) => ({ ...s, [look.id]: v.key }))}
+                        className={`py-1 text-left text-[15px] transition-colors lg:text-[16px] ${
+                          active ? "text-ink" : "text-muted hover:text-ink"
+                        }`}
+                      >
+                        <span className={active ? "link-under" : ""}>{variantLabel(v, lang)}</span>
+                        <span className="ml-2 tabular">{formatPrice(v.price, lang)}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="mt-4 flex items-center gap-6 lg:mt-6">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      addItem({
+                        lineId: buildMenuLineId(look.id, chosen.key),
+                        kind: "menu",
+                        sourceId: look.id,
+                        variantKey: chosen.key,
+                        name: look[lang].name,
+                        subtitle: look[lang].subtitle,
+                        image: look.image,
+                        unitPrice: chosen.price,
+                        variantLabel: variantLabel(chosen, lang),
+                      })
+                    }
+                    className="h-12 bg-claret px-6 text-[15px] font-medium text-porcelain transition-colors duration-300 hover:bg-cocoa"
+                  >
+                    {c.add}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onInspect(look, chosen.key)}
+                    className="link-draw text-[15px] text-ink"
+                  >
+                    {c.details}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <ol className="hidden grid-flow-col grid-rows-3 gap-x-8 gap-y-1 text-[14px] lg:grid lg:w-max">
+              {looks.map((l, i) => (
+                <li key={l.id}>
+                  <button
+                    type="button"
+                    onClick={() => jumpTo(i)}
+                    aria-current={i === index ? "step" : undefined}
+                    className={`transition-colors duration-300 ${
+                      i === index ? "text-claret" : "text-muted hover:text-ink"
+                    }`}
+                  >
+                    {l[lang].name}
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-3 flex gap-1.5 lg:hidden" aria-hidden="true">
+              {looks.map((l, i) => (
+                <span
+                  key={l.id}
+                  className={`h-[2px] flex-1 transition-colors duration-500 ${
+                    i <= index ? "bg-claret" : "bg-ink/12"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

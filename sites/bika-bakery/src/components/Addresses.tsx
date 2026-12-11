@@ -31,7 +31,7 @@ export function Addresses() {
     <section
       id="addresses"
       data-tone="light"
-      className="relative bg-porcelain pt-[16vh] pb-[16vh] text-ink lg:pt-[20vh] lg:pb-[20vh]"
+      className="relative bg-porcelain pt-[16vh] pb-[10vh] text-ink lg:pt-[20vh] lg:pb-[20vh]"
     >
       <div className="page-x">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -50,7 +50,7 @@ export function Addresses() {
                   aria-pressed={openOnly === v}
                   onClick={() => setOpenOnly(v)}
                   className={`text-[15px] transition-colors ${
-                    openOnly === v ? "text-claret link-under" : "text-ink/45 hover:text-ink/80"
+                    openOnly === v ? "text-claret link-under" : "text-muted hover:text-ink"
                   }`}
                 >
                   {v ? c.openOnly : c.all}
@@ -103,7 +103,7 @@ export function Addresses() {
                       {c.map}
                     </a>
                   ) : (
-                    <span className="shrink-0 text-[14px] text-ink/45 lg:ml-auto">{c.mapPending}</span>
+                    <span className="shrink-0 text-[14px] text-muted lg:ml-auto">{c.mapPending}</span>
                   )}
                 </div>
               </li>

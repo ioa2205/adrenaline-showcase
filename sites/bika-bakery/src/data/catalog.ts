@@ -75,34 +75,34 @@ export const CATALOG: MenuItem[] = [
     ],
     ru: {
       name: "D-Cake",
-      subtitle: "Культовый шоколадный торт с фирменным кремом D Cream",
+      subtitle: "Культовый шоколадный торт с фирменным кремом D\u00a0Cream",
       story:
-        "Главный хит кондитерского ателье по авторской рецептуре Диоры Усмановой: глубокий шоколадный бисквит и шёлковые прослойки густого крема D Cream.",
+        "Главный хит кондитерского ателье по авторской рецептуре Диоры Усмановой: глубокий шоколадный бисквит и шёлковые прослойки густого крема D\u00a0Cream.",
       tastingNotes: [
         "Тёмный шоколадный бисквит",
-        "Фирменный ганаш D Cream",
+        "Фирменный ганаш D\u00a0Cream",
         "Баланс сладости и какао",
       ],
     },
     uz: {
       name: "D-Cake",
-      subtitle: "Maxsus D Cream shokoladli kremi bilan afsonaviy tort",
+      subtitle: "Maxsus D\u00a0Cream shokoladli kremi bilan afsonaviy tort",
       story:
-        "Diora Usmonovaning mualliflik retsepti bo‘yicha asosiy hit: mayin shokoladli biskvit va ipakdek quyuq D Cream qatlamlari.",
+        "Diora Usmonovaning mualliflik retsepti bo‘yicha asosiy hit: mayin shokoladli biskvit va ipakdek quyuq D\u00a0Cream qatlamlari.",
       tastingNotes: [
         "To‘q shokoladli biskvit",
-        "Firmaviy D Cream ganashi",
+        "Firmaviy D\u00a0Cream ganashi",
         "Shirinlik va kakao uyg‘unligi",
       ],
     },
     en: {
       name: "D-Cake",
-      subtitle: "Iconic chocolate layer cake with signature D Cream ganache",
+      subtitle: "Iconic chocolate layer cake with signature D\u00a0Cream ganache",
       story:
-        "Bika Bakery's cult bestseller by Diora Usmanova: tender cocoa sponge layered generously with velvety signature D Cream.",
+        "Bika Bakery's cult bestseller by Diora Usmanova: tender cocoa sponge layered generously with velvety signature D\u00a0Cream.",
       tastingNotes: [
         "Rich dark cocoa sponge",
-        "Signature D Cream ganache",
+        "Signature D\u00a0Cream ganache",
         "Velvety bittersweet finish",
       ],
     },
@@ -232,9 +232,9 @@ export const CATALOG: MenuItem[] = [
       {
         key: "slice",
         price: null,
-        labelRu: "Порция + D Cream",
-        labelUz: "Bo‘lak + D Cream",
-        labelEn: "Slice + D Cream",
+        labelRu: "Порция + D\u00a0Cream",
+        labelUz: "Bo‘lak + D\u00a0Cream",
+        labelEn: "Slice + D\u00a0Cream",
       },
       {
         key: "whole",
@@ -245,36 +245,36 @@ export const CATALOG: MenuItem[] = [
       },
     ],
     ru: {
-      name: "Сан-Себастьян с D Cream",
+      name: "Сан-Себастьян с D\u00a0Cream",
       subtitle: "Карамелизованный баскский чизкейк с тёплым шоколадом",
       story:
-        "Румяная карамельная корочка и сливочно-кремовая середина, которую прямо перед подачей поливают фирменным тёмным шоколадом D Cream.",
+        "Румяная карамельная корочка и сливочно-кремовая середина, которую прямо перед подачей поливают фирменным тёмным шоколадом D\u00a0Cream.",
       tastingNotes: [
         "Сливочный центр баскского сыра",
         "Карамелизованная корочка",
-        "Тёплый соус D Cream",
+        "Тёплый соус D\u00a0Cream",
       ],
     },
     uz: {
-      name: "D Cream bilan San-Sebastyan",
-      subtitle: "Karamellangan bask chizkeyki iliq D Cream shokoladi bilan",
+      name: "D\u00a0Cream bilan San-Sebastyan",
+      subtitle: "Karamellangan bask chizkeyki iliq D\u00a0Cream shokoladi bilan",
       story:
-        "Qizargan karamel qobiqli va ichi ipakdek qaymoqli chizkeyk, ustiga firmaviy D Cream shokoladi quyib tortiladi.",
+        "Qizargan karamel qobiqli va ichi ipakdek qaymoqli chizkeyk, ustiga firmaviy D\u00a0Cream shokoladi quyib tortiladi.",
       tastingNotes: [
         "Qaymoqli pishloqli o‘zak",
         "Karamellangan ustki qobiq",
-        "Iliq D Cream shokoladi",
+        "Iliq D\u00a0Cream shokoladi",
       ],
     },
     en: {
-      name: "San Sebastian & D Cream",
-      subtitle: "Burnt Basque cheesecake crowned with warm D Cream",
+      name: "San Sebastian & D\u00a0Cream",
+      subtitle: "Burnt Basque cheesecake crowned with warm D\u00a0Cream",
       story:
-        "Deeply caramelized crust hugging a custardy cream-cheese center, finished with a generous pour of glossy Bika D Cream.",
+        "Deeply caramelized crust hugging a custardy cream-cheese center, finished with a generous pour of glossy Bika D\u00a0Cream.",
       tastingNotes: [
         "Custardy cream-cheese heart",
         "Caramelized Basque crust",
-        "Warm glossy D Cream",
+        "Warm glossy D\u00a0Cream",
       ],
     },
   },
@@ -1291,16 +1291,16 @@ export const ATELIER_RECIPES: AtelierRecipe[] = [
     slicePrice: 35000,
     wholePrice: 335000,
     ru: {
-      name: "D-Cake · D Cream",
-      note: "Бисквит тёмного какао и шёлковый ганаш D Cream",
+      name: "D-Cake · D\u00a0Cream",
+      note: "Бисквит тёмного какао и шёлковый ганаш D\u00a0Cream",
     },
     uz: {
-      name: "D-Cake · D Cream",
-      note: "To‘q kakao biskviti va ipakdek D Cream ganashi",
+      name: "D-Cake · D\u00a0Cream",
+      note: "To‘q kakao biskviti va ipakdek D\u00a0Cream ganashi",
     },
     en: {
-      name: "D-Cake · D Cream",
-      note: "Velvet cocoa sponge finished in signature D Cream",
+      name: "D-Cake · D\u00a0Cream",
+      note: "Velvet cocoa sponge finished in signature D\u00a0Cream",
     },
   },
   {
