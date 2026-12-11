@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { TURNTABLE_IDS, product, type Product } from "@/data/catalog";
 import { money, tie } from "@/lib/format";
-import { DUR, EASE, ScrollTrigger, clamp, damp, gsap, prefersReducedMotion } from "@/lib/motion";
+import { DUR, EASE, ScrollTrigger, clamp, damp, gsap, prefersReducedMotion, watchNear } from "@/lib/motion";
 import { seamSources } from "@/lib/seam";
 import { useLang } from "@/state/lang";
 import { ui } from "@/state/ui";
@@ -52,8 +52,14 @@ export function Shoes() {
     let p = 0;
     let lastShoe = 0;
     let lastAngle = "";
+    let lastP = -1;
+    const { near, stop } = watchNear(el);
     const tick = (_t: number, ms: number) => {
+      if (!near.on) return;
       p = reduced ? st.progress : damp(p, st.progress, 9, Math.min(ms, 48) / 1000);
+      // settled: nothing to redraw
+      if (Math.abs(p - lastP) < 1e-5) return;
+      lastP = p;
       const n = SHOES.length;
       const x = Math.min(n - 1e-6, p * n);
       const s = Math.floor(x);
@@ -108,6 +114,7 @@ export function Shoes() {
     gsap.ticker.add(tick);
     return () => {
       gsap.ticker.remove(tick);
+      stop();
       st.kill();
       unreg();
     };

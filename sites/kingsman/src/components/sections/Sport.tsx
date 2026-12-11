@@ -17,6 +17,12 @@ import { Photo, photoUrl } from "@/components/ui/Photo";
 
 const ITEMS = SPORT_IDS.map(product);
 
+// Each photo is uncovered from the hem up: the window rises while the picture inside holds still
+// and settles from 1.08. Transforms only, so it stays on the compositor on phones.
+const UNCOVER = { duration: DUR.slow, ease: EASE.inOut };
+const MASK = { hidden: { y: "100%" }, shown: { y: "0%", transition: UNCOVER } };
+const MASK_IN = { hidden: { y: "-100%", scale: 1.08 }, shown: { y: "0%", scale: 1, transition: { y: UNCOVER, scale: { duration: DUR.slow + 0.4, ease: EASE.out } } } };
+
 /** Edition II. Condensed italic type, a filter, and one-tap sizes straight into the bag. */
 export function Sport() {
   const { lang, t } = useLang();
@@ -106,10 +112,14 @@ function SportCard({ p, lang, t }: { p: Product; lang: Lang; t: Dict }) {
 
   const avail = p.sizes.filter((s) => s.stock > 0);
   return (
-    <article className="sport-card">
+    <motion.article className="sport-card" initial="hidden" whileInView="shown" viewport={{ once: true, margin: "0px 0px -8% 0px" }}>
       <button type="button" onClick={() => ui.openSheet(p.id)} onPointerMove={tilt} onPointerLeave={untilt} className="sport-open" data-cursor="view">
         <span ref={frame} className="sport-frame">
-          <Photo photo={p.photos[0]} alt="" sizes="(min-width: 1024px) 24vw, 48vw" className="sport-img" />
+          <motion.span className="sport-mask" variants={MASK}>
+            <motion.span className="sport-mask-in" variants={MASK_IN}>
+              <Photo photo={p.photos[0]} alt="" sizes="(min-width: 1024px) 24vw, 48vw" className="sport-img" />
+            </motion.span>
+          </motion.span>
         </span>
         <span className="sport-cap">
           <span className="t-small">{p.name[lang]}</span>
@@ -125,6 +135,6 @@ function SportCard({ p, lang, t }: { p: Product; lang: Lang; t: Dict }) {
           ))}
         </div>
       )}
-    </article>
+    </motion.article>
   );
 }

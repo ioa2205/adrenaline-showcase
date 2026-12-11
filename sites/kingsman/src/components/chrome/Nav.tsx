@@ -55,10 +55,40 @@ export function Nav() {
     let lastClip = "";
     let lastKey: Key | undefined;
     let hidden = false;
-    let solid: boolean | null = null;
+    let solid: boolean | null = false;
+    let lastY = -1;
+    let settle = 0;
+    let lastProgress = "";
+    let h = el.offsetHeight;
+    const ro = new ResizeObserver(() => (h = el.offsetHeight));
+    ro.observe(el);
     const tick = () => {
-      const h = el.offsetHeight;
+      // The seam under the bar only moves with the scroll, or with the cloth while the cover is
+      // under it; otherwise skip the reads entirely (they force style work every frame).
+      const y = window.scrollY;
       const W = window.innerWidth;
+      const overCover = y < window.innerHeight * 1.2;
+      // scenes ease toward the scroll for a moment after it stops (the tear), so keep reading ~0.8 s
+      if (y !== lastY) settle = 48;
+      if (settle > 0 || overCover || menuOpen.current) {
+        settle--;
+        lastY = y;
+        scan(W);
+      }
+      const v = scrollState.v;
+      const next = menuOpen.current ? false : solid && scrollState.y > 300 ? (v > 140 ? true : v < -140 ? false : hidden) : false;
+      if (next !== hidden) {
+        hidden = next;
+        el.toggleAttribute("data-hidden", hidden);
+      }
+      const doc = document.documentElement;
+      const progress = (scrollState.y / Math.max(1, doc.scrollHeight - window.innerHeight)).toFixed(4);
+      if (progress !== lastProgress) {
+        lastProgress = progress;
+        el.style.setProperty("--progress", progress);
+      }
+    };
+    const scan = (W: number) => {
       let d = "";
       let key: Key = null;
       const probe = window.innerHeight * 0.42;
@@ -96,17 +126,12 @@ export function Nav() {
         solid = past;
         el.toggleAttribute("data-solid", past);
       }
-      const v = scrollState.v;
-      const next = menuOpen.current ? false : past && scrollState.y > 300 ? (v > 140 ? true : v < -140 ? false : hidden) : false;
-      if (next !== hidden) {
-        hidden = next;
-        el.toggleAttribute("data-hidden", hidden);
-      }
-      const doc = document.documentElement;
-      el.style.setProperty("--progress", (scrollState.y / Math.max(1, doc.scrollHeight - window.innerHeight)).toFixed(4));
     };
     gsap.ticker.add(tick);
-    return () => gsap.ticker.remove(tick);
+    return () => {
+      gsap.ticker.remove(tick);
+      ro.disconnect();
+    };
   }, []);
 
   const overlay = bag || sheet != null;

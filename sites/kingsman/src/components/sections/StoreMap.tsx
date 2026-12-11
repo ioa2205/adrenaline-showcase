@@ -91,8 +91,24 @@ export default function StoreMap(props: Props) {
     const pinMap = pins.current;
     const { lang, gestures, stores } = live.current;
     const coarse = window.matchMedia("(pointer: coarse)").matches;
+    // Building the map is one long main-thread task: wait until the page is still (no scroll for
+    // 200 ms), then an idle moment, so it never lands mid-swipe.
+    let wait = 0;
+    const arm = () => {
+      clearTimeout(wait);
+      wait = window.setTimeout(() => {
+        window.removeEventListener("scroll", arm);
+        if ("requestIdleCallback" in window) window.requestIdleCallback(go, { timeout: 600 });
+        else go();
+      }, 200);
+    };
+    let go = () => {};
+    const still = new Promise<void>((ok) => (go = ok));
+    window.addEventListener("scroll", arm, { passive: true });
+    arm();
     fetch(STYLE_URL)
       .then((r) => r.json() as Promise<StyleSpecification>)
+      .then((style) => still.then(() => style))
       .then((style) => {
         if (dead) return;
         const mm = new MLMap({
@@ -136,6 +152,8 @@ export default function StoreMap(props: Props) {
       .catch(() => !dead && live.current.onReady(false));
     return () => {
       dead = true;
+      clearTimeout(wait);
+      window.removeEventListener("scroll", arm);
       pinMap.clear();
       m?.remove();
       map.current = null;

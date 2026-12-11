@@ -185,6 +185,19 @@ export class HeroScene {
     return t;
   }
 
+  /**
+   * Compile the shader in parallel (KHR_parallel_shader_compile) and upload one texture per frame,
+   * so the first rendered frame never stalls the main thread on a phone.
+   */
+  async warm(r: WebGLRenderer) {
+    const frame = () => new Promise((ok) => requestAnimationFrame(ok));
+    await r.compileAsync(this.scene, this.camera);
+    await frame();
+    r.initTexture(this.classicTex);
+    await frame();
+    r.initTexture(this.sportTex);
+  }
+
   setClassic(src: HTMLVideoElement | HTMLImageElement) {
     const old = this.classicTex;
     this.classicTex = HeroScene.tex(src);

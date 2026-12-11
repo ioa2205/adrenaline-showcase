@@ -49,6 +49,8 @@ function make(): WebGLRenderer | null {
 }
 
 export const glSupported = () => !!make();
+/** The shared renderer (created on first call; context creation is its own task). */
+export const getRenderer = () => make();
 
 function size() {
   if (!renderer || !active) return;

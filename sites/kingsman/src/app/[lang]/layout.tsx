@@ -61,7 +61,8 @@ const VW = `(function(){var d=document.documentElement;function s(){d.style.setP
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const lang = asLang((await params).lang);
   return (
-    <html lang={lang} className={`${didone.variable} ${didoneItalic.variable} ${firaXc.variable} ${fira.variable}`}>
+    // --vw is written onto <html> by the inline script before hydration
+    <html lang={lang} suppressHydrationWarning className={`${didone.variable} ${didoneItalic.variable} ${firaXc.variable} ${fira.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: VW }} />
       </head>

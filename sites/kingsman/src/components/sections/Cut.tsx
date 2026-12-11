@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ScrollTrigger, clamp, damp, gsap, prefersReducedMotion } from "@/lib/motion";
+import { ScrollTrigger, clamp, damp, gsap, prefersReducedMotion, watchNear } from "@/lib/motion";
 import { polygonCss, seamSources, type Vec } from "@/lib/seam";
 import { useLang } from "@/state/lang";
 
@@ -36,7 +36,9 @@ export function Cut() {
 
     let p = 0;
     let lastKey = "";
+    const { near, stop } = watchNear(el);
     const tick = (_t: number, ms: number) => {
+      if (!near.on) return;
       p = reduced ? st.progress : damp(p, st.progress, 8, Math.min(ms, 48) / 1000);
       k = reduced ? (p > 0.5 ? 1 : 0) : clamp((p - 0.12) / 0.72, 0, 1);
       const W = box.clientWidth;
@@ -69,6 +71,7 @@ export function Cut() {
     gsap.ticker.add(tick);
     return () => {
       gsap.ticker.remove(tick);
+      stop();
       st.kill();
       unreg();
     };

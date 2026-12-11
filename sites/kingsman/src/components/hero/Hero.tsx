@@ -5,7 +5,7 @@ import { useEffect, useRef, type MouseEvent } from "react";
 import type { Dict } from "@/data/translations";
 import { useLang } from "@/state/lang";
 import { goTo } from "@/state/ui";
-import { addScene, loadImage } from "@/gl/stage";
+import { addScene, getRenderer, loadImage } from "@/gl/stage";
 import { HeroScene, type Crop, type HeroFrame } from "@/gl/hero-scene";
 import { clamp, damp, gsap, pointer, prefersReducedMotion, ScrollTrigger, springStep } from "@/lib/motion";
 import { scrollState } from "@/lib/scroll";
@@ -196,8 +196,14 @@ function mountHero(section: HTMLElement, stage: HTMLElement, host: HTMLElement, 
     stage.addEventListener("touchend", onTouchEnd, { passive: true });
   }
 
+  let pendingStart: (() => void) | null = null;
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
+    if (visible && pendingStart) {
+      const go = pendingStart;
+      pendingStart = null;
+      go();
+    }
     if (!video) return;
     if (visible) video.play().catch(() => {});
     else video.pause();
@@ -223,7 +229,10 @@ function mountHero(section: HTMLElement, stage: HTMLElement, host: HTMLElement, 
     pull: st.pull,
   });
 
+  let lastHp = "";
   const tick = (_t: number, ms: number) => {
+    // Off-screen the cover costs nothing: no spring, no clip, no style writes.
+    if (!visible) return;
     const dt = Math.min(ms, 64) / 1000;
     if (!reduced) {
       if (pointer.fine && !touching) {
@@ -237,7 +246,11 @@ function mountHero(section: HTMLElement, stage: HTMLElement, host: HTMLElement, 
       st.pull = damp(st.pull, v * 10, 6, dt);
     }
     current = shape();
-    stage.style.setProperty("--hp", st.close.toFixed(4));
+    const hp = st.close.toFixed(4);
+    if (hp !== lastHp) {
+      lastHp = hp;
+      stage.style.setProperty("--hp", hp);
+    }
     if (painted) {
       const clip = polygonCss(sportPoly(current));
       if (clip !== lastClip) {
@@ -255,11 +268,17 @@ function mountHero(section: HTMLElement, stage: HTMLElement, host: HTMLElement, 
       painted = true;
       intro.play();
       const idle = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+      const later = () => new Promise<void>((ok) => (idle ? idle(() => ok(), { timeout: 900 }) : setTimeout(ok, 0)));
+      // Three separate idle tasks — create the context, compile, upload — never one long freeze.
       const start = () =>
-        Promise.all([loadImage("/media/classic-poster.webp"), loadImage("/media/sport-hero.webp")])
-          .then(([poster, sport]) => {
+        Promise.all([loadImage("/media/classic-poster.webp"), loadImage("/media/sport-hero.webp"), later().then(() => getRenderer())])
+          .then(async ([poster, sport, r]) => {
+            if (disposed || !r) return;
+            await later();
             if (disposed) return;
             scene = new HeroScene(poster, sport);
+            await scene.warm(r);
+            if (disposed) return;
             const off = addScene({
               host,
               init: () => {},
@@ -290,8 +309,12 @@ function mountHero(section: HTMLElement, stage: HTMLElement, host: HTMLElement, 
           .catch(() => {
             /* stills failed: the DOM cover stays */
           });
-      if (idle) idle(start, { timeout: 900 });
-      else setTimeout(start, 120);
+      // Only build the cover's WebGL while the cover is on screen: a visitor already reading
+      // further down never pays for it mid-swipe.
+      const kick = () => (idle ? idle(start, { timeout: 900 }) : setTimeout(start, 120));
+      const whenSeen = () => (visible ? kick() : (pendingStart = kick));
+      if (idle) idle(whenSeen, { timeout: 900 });
+      else setTimeout(whenSeen, 120);
     }),
   );
 

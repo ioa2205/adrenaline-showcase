@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { RAIL_GROUPS, product, type Product } from "@/data/catalog";
 import { money } from "@/lib/format";
-import { DUR, EASE, ScrollTrigger, damp, gsap, pointer, prefersReducedMotion } from "@/lib/motion";
+import { DUR, EASE, ScrollTrigger, damp, gsap, pointer, prefersReducedMotion, watchNear } from "@/lib/motion";
 import { anchors } from "@/lib/scroll";
 import { seamSources } from "@/lib/seam";
 import { useLang } from "@/state/lang";
@@ -62,7 +62,12 @@ export function Rail() {
     let lastIdx = -1;
     let lastPx = pointer.x;
 
+    // Off-screen photos on a sideways track never meet lazy-loading's trigger in time: load them
+    // all as the rail approaches. Off-screen, the rail does no per-frame work at all.
+    const { near, stop } = watchNear(el, "100% 0px", () => tr.querySelectorAll("img").forEach((img) => (img.loading = "eager")));
+
     const tick = (_time: number, ms: number) => {
+      if (!near.on) return;
       const dt = Math.min(ms, 48) / 1000;
       const target = -st.progress * travel;
       const nx = reduced ? target : damp(x, target, 7, dt);
@@ -106,6 +111,7 @@ export function Rail() {
 
     return () => {
       gsap.ticker.remove(tick);
+      stop();
       ro.disconnect();
       st.kill();
       FIRST.forEach((_, gi) => anchors.delete(`rail:${RAIL_GROUPS[gi].family}`));

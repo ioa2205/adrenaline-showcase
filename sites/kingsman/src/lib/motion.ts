@@ -124,5 +124,26 @@ if (typeof window !== "undefined") {
   document.addEventListener("pointerleave", () => (pointer.active = false));
 }
 
+/**
+ * True while `el` is within `margin` of the viewport. Per-frame scenes skip their work otherwise,
+ * so only what can be seen costs frame time.
+ */
+export function watchNear(el: Element, margin = "60% 0px", onFirst?: () => void) {
+  const near = { on: false };
+  let first = true;
+  const io = new IntersectionObserver(
+    ([e]) => {
+      near.on = e.isIntersecting;
+      if (near.on && first) {
+        first = false;
+        onFirst?.();
+      }
+    },
+    { rootMargin: margin },
+  );
+  io.observe(el);
+  return { near, stop: () => io.disconnect() };
+}
+
 export const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
